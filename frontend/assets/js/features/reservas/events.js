@@ -20,6 +20,8 @@ import { montarDatosCliente, leerDatosCliente, mensajeDeError } from "../../comp
 
 import * as contratosApi from "../contratos/api.js";
 
+import { registrarListaEspera } from "./espera.js";
+
 
 
 function mostrarMensajeExito(texto) {
@@ -501,6 +503,8 @@ export function registerEvents() {
     registrarFormularioNuevaReserva();
 
     registrarFormularioConvertir();
+
+    registrarListaEspera();
 
     cargarResumen();
 

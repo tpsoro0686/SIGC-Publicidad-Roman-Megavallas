@@ -39,6 +39,10 @@ export function renderTabla(vallas, vallaSeleccionadaId) {
                         <i data-lucide="calendar-plus"></i>
                     </button>
 
+                    <button type="button" class="sigc-icon-btn sigc-icon-btn--espera" data-espera="${valla.id}" title="Lista de espera" aria-label="Lista de espera" ${["Alquilada", "Reservada"].includes(valla.estado) ? "" : "disabled"}>
+                        <i data-lucide="hourglass"></i>
+                    </button>
+
                     <button type="button" class="sigc-icon-btn sigc-icon-btn--contrato" data-contrato="${valla.id}" title="Generar contrato" aria-label="Generar contrato" ${valla.estado !== "Disponible" ? "disabled" : ""}>
                         <i data-lucide="file-text"></i>
                     </button>

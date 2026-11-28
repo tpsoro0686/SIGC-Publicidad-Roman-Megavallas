@@ -141,6 +141,14 @@
                 </div>
             </div>
 
+            <!-- Pestañas: reservas / lista de espera -->
+            <div class="btn-group mb-3" role="group" aria-label="Reservas o lista de espera">
+                <button type="button" class="btn btn-outline-secondary sigc-tab-seccion is-active" data-seccion="reservas">Reservas</button>
+                <button type="button" class="btn btn-outline-secondary sigc-tab-seccion" data-seccion="espera">Lista de espera</button>
+            </div>
+
+            <div id="seccionReservas">
+
             <!-- Filtros -->
             <div class="sigc-filters">
                 <div class="sigc-filters__search">
@@ -191,6 +199,57 @@
             <div class="sigc-empty-state d-none" id="sigcEmptyState">
                 <i data-lucide="inbox"></i>
                 <p>No hay reservas que coincidan con los filtros.</p>
+            </div>
+
+            </div>
+
+            <!-- Lista de espera -->
+            <div id="seccionEspera" class="d-none">
+
+                <div class="sigc-filters">
+                    <div class="sigc-filters__search">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="filtroEsperaBusqueda" placeholder="Buscar (valla, cliente o ejecutivo)...">
+                    </div>
+
+                    <select id="filtroEsperaEstado" class="form-select sigc-select">
+                        <option value="En espera">Estado: En espera</option>
+                        <option value="Atendida">Atendida (se reservó)</option>
+                        <option value="Cancelada">Cancelada</option>
+                        <option value="">Todas</option>
+                    </select>
+
+                    <div class="btn-group" role="group" aria-label="Todas o solo mías">
+                        <button type="button" class="btn btn-outline-secondary sigc-tab-espera is-active" data-vista-espera="todas">Todas</button>
+                        <button type="button" class="btn btn-outline-secondary sigc-tab-espera" data-vista-espera="mias">Solo mías</button>
+                    </div>
+                </div>
+
+                <div class="sigc-table-wrap d-none d-md-block">
+                    <table class="table sigc-table">
+                        <thead>
+                            <tr>
+                                <th>Valla</th>
+                                <th>Fila</th>
+                                <th>Cliente interesado</th>
+                                <th>Contacto</th>
+                                <th>Ejecutivo</th>
+                                <th>Valla libre desde</th>
+                                <th>Estado</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaEsperaBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="sigc-valla-cards d-md-none" id="listaEsperaMovil"></div>
+
+                <div class="sigc-empty-state d-none" id="esperaEmptyState">
+                    <i data-lucide="hourglass"></i>
+                    <p>No hay clientes en lista de espera con esos filtros.</p>
+                </div>
+
             </div>
 
         </main>

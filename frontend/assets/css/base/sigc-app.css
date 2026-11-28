@@ -637,6 +637,13 @@ body {
     color: var(--sigc-green);
 }
 
+.sigc-icon-btn--espera {
+    background: var(--sigc-blue-bg);
+    color: var(--sigc-blue);
+}
+
+.sigc-icon-btn--espera:hover { background: var(--sigc-blue); color: #fff; }
+
 .sigc-icon-btn--contrato {
     background: var(--sigc-red-bg);
     color: var(--sigc-red);

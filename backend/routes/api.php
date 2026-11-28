@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\VallaController;
 use App\Http\Controllers\ProvinciaController;
 use App\Http\Controllers\ReservaController;
+use App\Http\Controllers\ListaEsperaController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ContratoController;
 use App\Http\Controllers\UsuarioController;
@@ -59,6 +60,16 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->pre
     Route::post('/', [ReservaController::class, 'store']);
     Route::patch('/{reserva}/cancelar', [ReservaController::class, 'cancelar']);
     Route::patch('/{reserva}/convertir', [ReservaController::class, 'convertir']);
+});
+
+// Lista de espera: la ve cualquier usuario del sistema; solo administrador y ejecutivos la modifican
+Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa,Ejecutivo,Dueño,Contable'])->prefix('lista-espera')->group(function () {
+    Route::get('/', [ListaEsperaController::class, 'index']);
+});
+
+Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->prefix('lista-espera')->group(function () {
+    Route::post('/', [ListaEsperaController::class, 'store']);
+    Route::patch('/{listaEspera}/cancelar', [ListaEsperaController::class, 'cancelar']);
 });
 
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa,Ejecutivo,Dueño,Contable'])->prefix('clientes')->group(function () {

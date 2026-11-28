@@ -4,6 +4,18 @@
     font-size: .85rem;
 }
 
+.sigc-tab-seccion,
+.sigc-tab-espera {
+    font-size: .85rem;
+}
+
+.sigc-tab-seccion.is-active,
+.sigc-tab-espera.is-active {
+    background: var(--sigc-red);
+    border-color: var(--sigc-red);
+    color: #fff;
+}
+
 .sigc-toggle-vista.is-active {
     background: var(--sigc-red);
     border-color: var(--sigc-red);

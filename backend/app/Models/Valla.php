@@ -24,6 +24,13 @@ class Valla extends Model
                 $valla->ocupada_nota = null;
             }
         });
+
+        // Si la valla se libera y hay clientes en lista de espera, se reserva sola para el primero
+        static::updated(function (Valla $valla) {
+            if ($valla->wasChanged('estado') && $valla->estado === 'Disponible') {
+                app(\App\Services\ListaEsperaService::class)->atenderLiberada($valla);
+            }
+        });
     }
 
     public function provincia(): BelongsTo

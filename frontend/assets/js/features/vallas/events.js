@@ -24,6 +24,8 @@ import { montarDatosCliente, leerDatosCliente, mensajeDeError } from "../../comp
 
 import * as reservasApi from "../reservas/api.js";
 
+import * as listaEsperaApi from "../lista-espera/api.js";
+
 import * as contratosApi from "../contratos/api.js";
 
 
@@ -31,6 +33,8 @@ import * as contratosApi from "../contratos/api.js";
 let vallaEditandoId = null;
 
 let vallaReservandoId = null;
+
+let vallaEsperandoId = null;
 
 let vallaContratandoId = null;
 
@@ -858,6 +862,70 @@ async function manejarSubmitReservarValla(evento) {
 
 }
 
+function abrirEspera(id) {
+
+    const valla = vallasState.vallas.find((v) => v.id === id);
+
+    vallaEsperandoId = id;
+
+    document.getElementById("esperaValaCodigo").textContent = valla ? `(${valla.codigo})` : "";
+
+    document.getElementById("formEsperaValla").reset();
+
+    document.getElementById("formEsperaVallaError").classList.add("d-none");
+
+    document.getElementById("avisoEsperaValla").textContent = "Cuando esta valla quede libre, se reservará automáticamente para este cliente (si es el primero de la fila) y se avisará al ejecutivo a cargo, que eres tú.";
+
+    const modal = new bootstrap.Modal(document.getElementById("modalEsperaValla"));
+
+    modal.show();
+
+}
+
+async function manejarSubmitEspera(evento) {
+
+    evento.preventDefault();
+
+    const errorBox = document.getElementById("formEsperaVallaError");
+
+    errorBox.classList.add("d-none");
+
+    const datos = {
+
+        valla_id: vallaEsperandoId,
+
+        cliente_nombre: document.getElementById("campoEsperaCliente").value.trim(),
+
+        cliente_telefono: document.getElementById("campoEsperaTelefono").value.trim(),
+
+        cliente_correo: document.getElementById("campoEsperaCorreo").value.trim(),
+
+        nota: document.getElementById("campoEsperaNota").value.trim() || null
+
+    };
+
+    try {
+
+        await listaEsperaApi.agregar(datos);
+
+        bootstrap.Modal.getInstance(document.getElementById("modalEsperaValla")).hide();
+
+        showSuccess("Cliente agregado a la lista de espera. Puedes verla en Reservas → Lista de espera.");
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        errorBox.textContent = mensajeDeError(error, "No se pudo agregar a la lista de espera.");
+
+        errorBox.classList.remove("d-none");
+
+    }
+
+}
+
 function abrirMiniContrato(id) {
 
     const valla = vallasState.vallas.find((v) => v.id === id);
@@ -938,6 +1006,8 @@ function registrarFormularioReservarValla() {
 
     document.getElementById("formReservarValla").addEventListener("submit", manejarSubmitReservarValla);
 
+    document.getElementById("formEsperaValla").addEventListener("submit", manejarSubmitEspera);
+
 }
 
 function registrarClicksListado() {
@@ -951,6 +1021,8 @@ function registrarClicksListado() {
         const botonReservar = evento.target.closest("[data-reservar]");
 
         const botonContrato = evento.target.closest("[data-contrato]");
+
+        const botonEspera = evento.target.closest("[data-espera]");
 
         if (botonEditar) {
 
@@ -971,6 +1043,14 @@ function registrarClicksListado() {
         if (botonReservar && !botonReservar.disabled) {
 
             abrirMiniReserva(Number(botonReservar.dataset.reservar));
+
+            return;
+
+        }
+
+        if (botonEspera && !botonEspera.disabled) {
+
+            abrirEspera(Number(botonEspera.dataset.espera));
 
             return;
 

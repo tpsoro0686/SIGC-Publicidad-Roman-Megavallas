@@ -96,6 +96,8 @@ function poblarFormulario(config) {
 
     document.getElementById("campoConfigDiasReserva").value = config.dias_reserva ?? "";
 
+    document.getElementById("campoConfigDiasEspera").value = config.dias_aviso_lista_espera ?? "";
+
     document.getElementById("checkConfigNotificacionesActivas").checked = Boolean(config.notificaciones_activas);
 
     document.getElementById("campoConfigNotifCorreo").value = config.notificaciones_correo_remitente ?? "";
@@ -191,6 +193,8 @@ async function manejarSubmitFormulario(evento) {
         dias_aviso_vencimiento: Number(document.getElementById("campoConfigDiasAviso").value),
 
         dias_reserva: Number(document.getElementById("campoConfigDiasReserva").value),
+
+        dias_aviso_lista_espera: Number(document.getElementById("campoConfigDiasEspera").value),
 
         notificaciones_activas: document.getElementById("checkConfigNotificacionesActivas").checked,
 

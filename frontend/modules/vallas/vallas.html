@@ -352,6 +352,54 @@
         </div>
     </div>
 
+        <!-- Modal: Lista de espera de una valla ocupada -->
+    <div class="modal fade" id="modalEsperaValla" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Lista de espera <span id="esperaValaCodigo"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <form id="formEsperaValla">
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="campoEsperaCliente" class="form-label">Nombre del cliente interesado</label>
+                            <input type="text" id="campoEsperaCliente" class="form-control" maxlength="150" placeholder="Ej. María Fernández" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="campoEsperaTelefono" class="form-label">Teléfono del cliente</label>
+                            <input type="text" id="campoEsperaTelefono" class="form-control" maxlength="30" placeholder="Ej. 8888-8888" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="campoEsperaCorreo" class="form-label">Correo del cliente</label>
+                            <input type="email" id="campoEsperaCorreo" class="form-control" maxlength="150" placeholder="Ej. cliente@correo.com" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="campoEsperaNota" class="form-label">Nota (opcional)</label>
+                            <input type="text" id="campoEsperaNota" class="form-control" maxlength="255" placeholder="Ej. Quiere iniciar en enero">
+                        </div>
+
+                        <div class="alert alert-info" id="avisoEsperaValla"></div>
+
+                        <div class="alert alert-danger d-none" id="formEsperaVallaError"></div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn sigc-btn-primary">Agregar a la lista</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
         <!-- Modal: Reservar valla (mini, sin salir de Vallas) -->
     <div class="modal fade" id="modalReservarValla" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">

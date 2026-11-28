@@ -84,6 +84,8 @@ return [
         'comision_ejecutivo_pct' => 'comisión del ejecutivo (%)',
         'dias_aviso_vencimiento' => 'días de aviso de vencimiento',
         'dias_reserva' => 'días de reserva',
+        'dias_aviso_lista_espera' => 'días de aviso de la lista de espera',
+        'nota' => 'nota',
         'cliente_telefono' => 'teléfono del cliente',
         'cliente_correo' => 'correo del cliente',
         'turno_portal' => 'turno del portal',
