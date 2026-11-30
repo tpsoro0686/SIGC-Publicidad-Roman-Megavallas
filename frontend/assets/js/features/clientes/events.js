@@ -16,7 +16,7 @@ import { renderDetalle } from "./render/detalle.js";
 
 import { showError } from "./render/messages.js";
 
-import { tieneRol, puedeEscribir } from "../../core/auth.js";
+import { tieneRol, puedeEscribir, puedeVender } from "../../core/auth.js";
 
 import { confirmarAccion } from "../../components/confirm/confirm.js";
 
@@ -112,7 +112,9 @@ async function cargarClientes() {
 
         const respuesta = await api.listar({
 
-            estado: clientesState.filtros.estado
+            estado: clientesState.filtros.estado,
+
+            soloMios: clientesState.filtros.soloMios
 
         });
 
@@ -386,6 +388,32 @@ function registrarFiltros() {
         clearTimeout(temporizador);
 
         temporizador = setTimeout(renderizarListado, 250);
+
+    });
+
+    const botonSoloMios = document.getElementById("btnSoloMios");
+
+    // El botón solo lo usa quien vende; el ejecutivo lo tiene prendido de entrada
+    if (!puedeVender()) {
+
+        botonSoloMios.classList.add("d-none");
+
+    }
+    else if (tieneRol("Ejecutivo")) {
+
+        clientesState.filtros.soloMios = true;
+
+        botonSoloMios.classList.add("active");
+
+    }
+
+    botonSoloMios.addEventListener("click", () => {
+
+        clientesState.filtros.soloMios = !clientesState.filtros.soloMios;
+
+        botonSoloMios.classList.toggle("active", clientesState.filtros.soloMios);
+
+        cargarClientes();
 
     });
 

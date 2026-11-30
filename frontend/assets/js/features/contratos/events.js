@@ -18,7 +18,7 @@ import { renderDetalle } from "./render/detalle.js";
 
 import { showError } from "./render/messages.js";
 
-import { tieneRol, puedeEscribir, puedeGestionar } from "../../core/auth.js";
+import { tieneRol, puedeEscribir, puedeGestionar, puedeVender, getUser } from "../../core/auth.js";
 
 import { confirmarAccion } from "../../components/confirm/confirm.js";
 
@@ -166,6 +166,12 @@ function aplicarFiltroLocal(contratos) {
     const termino = contratosState.filtros.busqueda.trim().toLowerCase();
 
     const ejecutivo = contratosState.filtros.ejecutivo;
+
+    if (contratosState.filtros.soloMios) {
+
+        contratos = contratos.filter((contrato) => contrato.usuario && contrato.usuario.id === getUser()?.id);
+
+    }
 
     if (ejecutivo === "sin") {
 
@@ -513,6 +519,25 @@ function registrarFiltros() {
         clearTimeout(temporizador);
 
         temporizador = setTimeout(renderizarListado, 250);
+
+    });
+
+    const botonSoloMios = document.getElementById("btnSoloMios");
+
+    // El ejecutivo ya ve solo lo suyo; el botón es para quien ve todo y también vende
+    if (!puedeVender() || tieneRol("Ejecutivo")) {
+
+        botonSoloMios.classList.add("d-none");
+
+    }
+
+    botonSoloMios.addEventListener("click", () => {
+
+        contratosState.filtros.soloMios = !contratosState.filtros.soloMios;
+
+        botonSoloMios.classList.toggle("active", contratosState.filtros.soloMios);
+
+        renderizarListado();
 
     });
 

@@ -60,4 +60,27 @@ class ClienteContactoTest extends TestCase
 
         $this->assertSame('Pedro', Cliente::where('nombre', 'BNCR')->first()->contacto_nombre);
     }
+
+    public function test_solo_mios_muestra_los_clientes_con_contrato_o_reserva_del_ejecutivo(): void
+    {
+        $ana = $this->ejecutivo();
+        $rol = $ana->rol;
+        $beto = Usuario::create(['rol_id' => $rol->id, 'nombre' => 'Beto', 'correo' => 'b@x.cr', 'password' => 'secreto123', 'estado' => 'Activo']);
+        $provincia = \App\Models\Provincia::create(['nombre' => 'San José']);
+        $mk = fn ($c) => \App\Models\Valla::create(['provincia_id' => $provincia->id, 'codigo' => $c, 'referencia' => 'r', 'latitud' => 9.9, 'longitud' => -84, 'estado' => 'Alquilada']);
+
+        $deAna = Cliente::create(['nombre' => 'DE ANA', 'estado' => 'Activo']);
+        $conReserva = Cliente::create(['nombre' => 'RESERVA ANA', 'estado' => 'Activo']);
+        $deBeto = Cliente::create(['nombre' => 'DE BETO', 'estado' => 'Activo']);
+
+        \App\Models\Contrato::create(['valla_id' => $mk('SJ-001')->id, 'cliente_id' => $deAna->id, 'usuario_id' => $ana->id, 'codigo' => 'C1', 'monto_usd' => 1, 'plazo_meses' => 1, 'fecha_inicio' => now()->toDateString(), 'fecha_fin' => now()->addMonth()->toDateString(), 'estado' => 'Activo']);
+        \App\Models\Contrato::create(['valla_id' => $mk('SJ-002')->id, 'cliente_id' => $deBeto->id, 'usuario_id' => $beto->id, 'codigo' => 'C2', 'monto_usd' => 1, 'plazo_meses' => 1, 'fecha_inicio' => now()->toDateString(), 'fecha_fin' => now()->addMonth()->toDateString(), 'estado' => 'Activo']);
+        \App\Models\Reserva::create(['valla_id' => $mk('SJ-003')->id, 'cliente_id' => $conReserva->id, 'usuario_id' => $ana->id, 'fecha_reserva' => now()->toDateString(), 'fecha_vencimiento' => now()->addDays(3)->toDateString(), 'estado' => 'Activa']);
+
+        Sanctum::actingAs($ana);
+
+        $this->getJson('/api/clientes')->assertOk()->assertJsonCount(3);
+        $this->getJson('/api/clientes?solo_mios=1')->assertOk()->assertJsonCount(2)
+            ->assertJsonFragment(['nombre' => 'DE ANA'])->assertJsonFragment(['nombre' => 'RESERVA ANA']);
+    }
 }

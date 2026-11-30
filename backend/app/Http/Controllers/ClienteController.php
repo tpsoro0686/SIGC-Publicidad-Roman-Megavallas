@@ -20,6 +20,7 @@ class ClienteController extends Controller
         $clientes = $this->clienteService->listar(
             $request->query('busqueda'),
             $request->query('estado'),
+            $request->boolean('solo_mios') ? $request->user()->id : null,
         );
 
         return ClienteResource::collection($clientes);

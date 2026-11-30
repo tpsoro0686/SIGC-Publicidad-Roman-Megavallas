@@ -6,7 +6,8 @@ use App\Models\Cliente;
 
 class ClienteService
 {
-    public function listar(?string $busqueda, ?string $estado)
+    /** Con $soloUsuarioId: solo los clientes que tienen un contrato o una reserva a nombre de ese ejecutivo. */
+    public function listar(?string $busqueda, ?string $estado, ?int $soloUsuarioId = null)
     {
         return Cliente::withCount('reservas', 'contratos')
             ->when($busqueda, function ($query) use ($busqueda) {
@@ -20,6 +21,9 @@ class ClienteService
 
             })
             ->when($estado, fn ($query) => $query->where('estado', $estado))
+            ->when($soloUsuarioId, fn ($query) => $query->where(fn ($sub) => $sub
+                ->whereHas('contratos', fn ($c) => $c->where('usuario_id', $soloUsuarioId))
+                ->orWhereHas('reservas', fn ($r) => $r->where('usuario_id', $soloUsuarioId))))
             ->orderBy('nombre')
             ->get();
     }

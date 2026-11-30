@@ -16,6 +16,12 @@ export function listar(filtros = {}) {
 
     }
 
+    if (filtros.soloMios) {
+
+        params.set("solo_mios", "1");
+
+    }
+
     const query = params.toString();
 
     return http.get(`/clientes${query ? `?${query}` : ""}`);

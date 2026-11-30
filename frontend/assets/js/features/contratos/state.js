@@ -10,7 +10,9 @@ const contratosState = {
 
         estado: "",
 
-        ejecutivo: ""
+        ejecutivo: "",
+
+        soloMios: false
 
     }
 

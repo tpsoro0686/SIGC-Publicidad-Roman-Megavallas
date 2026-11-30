@@ -8,7 +8,9 @@ const clientesState = {
 
         busqueda: "",
 
-        estado: ""
+        estado: "",
+
+        soloMios: false
 
     }
 
