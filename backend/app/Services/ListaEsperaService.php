@@ -95,7 +95,7 @@ class ListaEsperaService
             ]);
         }
 
-        if ($usuario->rol->nombre === 'Ejecutivo' && $entrada->usuario_id !== $usuario->id) {
+        if ($usuario->soloGestionaLoPropio() && $entrada->usuario_id !== $usuario->id) {
             throw ValidationException::withMessages([
                 'estado' => ['Solo el ejecutivo a cargo (o un administrador) puede quitar a este cliente de la lista.'],
             ]);

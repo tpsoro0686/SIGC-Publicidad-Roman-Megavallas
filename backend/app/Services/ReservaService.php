@@ -75,6 +75,8 @@ class ReservaService
 
     public function cancelar(Reserva $reserva, Usuario $usuario): Reserva
     {
+        $this->verificarPropiedad($reserva, $usuario);
+
         if ($reserva->estado !== 'Activa') {
             throw ValidationException::withMessages([
                 'estado' => ['Solo se pueden cancelar reservas activas.'],
@@ -91,6 +93,8 @@ class ReservaService
 
     public function convertir(Reserva $reserva, Usuario $usuario): Reserva
     {
+        $this->verificarPropiedad($reserva, $usuario);
+
         if ($reserva->estado !== 'Activa') {
             throw ValidationException::withMessages([
                 'estado' => ['Solo se pueden convertir reservas activas.'],
@@ -102,6 +106,18 @@ class ReservaService
         $this->registrarBitacora($usuario, 'Conversion de reserva a contrato', $reserva);
 
         return $reserva->load('valla', 'cliente', 'usuario');
+    }
+
+    private function verificarPropiedad(Reserva $reserva, Usuario $usuario): void
+    {
+        if ($usuario->soloGestionaLoPropio() && $reserva->usuario_id !== $usuario->id) {
+
+            throw ValidationException::withMessages([
+                'reserva' => ['Solo el ejecutivo a cargo (o el Administrador del Sistema) puede hacer esto con esta reserva.'],
+            ]);
+
+        }
+
     }
 
     public function vencerReservasExpiradas(): int

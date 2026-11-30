@@ -1261,6 +1261,12 @@ function registrarSidebar() {
 
 export function registerEvents() {
 
+    if (!tieneRol("Administrador Sistema", "Ejecutivo")) {
+
+        document.body.classList.add("sigc-sin-edicion-vallas");
+
+    }
+
     if (!tieneRol("Administrador Sistema", "Administrador Empresa", "Ejecutivo", "Dueño")) {
 
         document.getElementById("sigcContent").innerHTML = `

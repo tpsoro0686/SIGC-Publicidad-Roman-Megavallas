@@ -19,6 +19,7 @@ class StoreUsuarioRequest extends FormRequest
             'password' => ['required', 'string', 'min:6'],
             'rol_id' => ['required', 'exists:roles,id'],
             'turno_portal' => ['nullable', 'integer', 'min:1', 'max:999'],
+            'tambien_ejecutivo' => ['sometimes', 'boolean'],
         ];
     }
 

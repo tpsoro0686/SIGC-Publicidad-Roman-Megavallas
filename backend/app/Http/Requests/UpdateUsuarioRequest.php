@@ -20,6 +20,7 @@ class UpdateUsuarioRequest extends FormRequest
             'password' => ['nullable', 'string', 'min:6'],
             'rol_id' => ['sometimes', 'exists:roles,id'],
             'turno_portal' => ['nullable', 'integer', 'min:1', 'max:999'],
+            'tambien_ejecutivo' => ['sometimes', 'boolean'],
             'estado' => ['sometimes', Rule::in(['Activo', 'Inactivo'])],
         ];
     }

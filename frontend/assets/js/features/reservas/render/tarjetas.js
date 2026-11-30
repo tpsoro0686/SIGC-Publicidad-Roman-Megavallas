@@ -5,6 +5,7 @@
  */
 
 import { badgeEstado } from "./badges.js";
+import { puedeGestionar } from "../../../core/auth.js";
 
 export function renderTarjetas(reservas) {
 
@@ -26,7 +27,7 @@ export function renderTarjetas(reservas) {
                 <span>${reserva.usuario.nombre}</span>
             </div>
 
-            ${reserva.estado === "Activa" ? `
+            ${reserva.estado === "Activa" && puedeGestionar(reserva.usuario?.id) ? `
                 <div class="d-flex gap-2 mt-2">
                     <button type="button" class="btn btn-sm btn-outline-secondary flex-fill" data-cancelar="${reserva.id}">Cancelar</button>
                     <button type="button" class="btn btn-sm sigc-btn-success flex-fill" data-convertir="${reserva.id}">Convertir</button>

@@ -57,7 +57,7 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
     Route::get('/{reserva}', [ReservaController::class, 'show']);
 });
 
-Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->prefix('reservas')->group(function () {
+Route::middleware(['auth:sanctum', 'vende'])->prefix('reservas')->group(function () {
     Route::post('/', [ReservaController::class, 'store']);
     Route::patch('/{reserva}/cancelar', [ReservaController::class, 'cancelar']);
     Route::patch('/{reserva}/convertir', [ReservaController::class, 'convertir']);
@@ -68,7 +68,7 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
     Route::get('/', [ListaEsperaController::class, 'index']);
 });
 
-Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->prefix('lista-espera')->group(function () {
+Route::middleware(['auth:sanctum', 'vende'])->prefix('lista-espera')->group(function () {
     Route::post('/', [ListaEsperaController::class, 'store']);
     Route::patch('/{listaEspera}/cancelar', [ListaEsperaController::class, 'cancelar']);
 });
@@ -79,7 +79,7 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
     Route::get('/{cliente}', [ClienteController::class, 'show']);
 });
 
-Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->prefix('clientes')->group(function () {
+Route::middleware(['auth:sanctum', 'vende'])->prefix('clientes')->group(function () {
     Route::post('/', [ClienteController::class, 'store']);
     Route::put('/{cliente}', [ClienteController::class, 'update']);
 });
@@ -96,7 +96,7 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
     Route::get('/{contrato}', [ContratoController::class, 'show']);
 });
 
-Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->prefix('contratos')->group(function () {
+Route::middleware(['auth:sanctum', 'vende'])->prefix('contratos')->group(function () {
     Route::post('/', [ContratoController::class, 'store']);
     Route::patch('/{contrato}/finalizar', [ContratoController::class, 'finalizar']);
     Route::patch('/{contrato}/renovar', [ContratoController::class, 'renovar']);

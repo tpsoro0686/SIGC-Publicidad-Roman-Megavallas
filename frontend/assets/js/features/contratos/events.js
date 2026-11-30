@@ -18,7 +18,7 @@ import { renderDetalle } from "./render/detalle.js";
 
 import { showError } from "./render/messages.js";
 
-import { tieneRol, puedeEscribir } from "../../core/auth.js";
+import { tieneRol, puedeEscribir, puedeGestionar } from "../../core/auth.js";
 
 import { confirmarAccion } from "../../components/confirm/confirm.js";
 
@@ -280,7 +280,7 @@ async function abrirDetalle(id) {
 
         const contrato = await api.obtener(id);
 
-        renderDetalle(contrato, puedeAsignarEjecutivo());
+        renderDetalle(contrato, puedeAsignarEjecutivo(), puedeGestionar(contrato.usuario?.id));
 
         document.getElementById("panelDetalleContrato").classList.add("is-open");
 

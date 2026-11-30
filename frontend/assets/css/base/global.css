@@ -216,3 +216,11 @@ select{
 .sigc-solo-lectura [data-convertir] {
     display: none !important;
 }
+
+/* Administradores/dueños que venden: ven las vallas pero no las editan */
+.sigc-sin-edicion-vallas #btnNuevaValla,
+.sigc-sin-edicion-vallas [data-editar],
+.sigc-sin-edicion-vallas [data-archivar],
+.sigc-sin-edicion-vallas [data-toggle-estado] {
+    display: none !important;
+}

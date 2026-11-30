@@ -157,4 +157,22 @@ class ContratosSinEjecutivoTest extends TestCase
         Sanctum::actingAs($this->sistema);
         $this->getJson('/api/avisos')->assertOk();
     }
+
+    public function test_un_administrador_marcado_como_tambien_ejecutivo_recibe_contratos(): void
+    {
+        $a = $this->contrato('SJ-001', 40);
+
+        Sanctum::actingAs($this->sistema);
+        $this->patchJson("/api/contratos/{$a->id}/ejecutivo", ['usuario_id' => $this->empresa->id])->assertStatus(422);
+
+        $this->putJson("/api/usuarios/{$this->empresa->id}", ['tambien_ejecutivo' => true])
+            ->assertOk()->assertJsonPath('tambien_ejecutivo', true);
+
+        $this->getJson('/api/contratos/ejecutivos')->assertOk()->assertJsonCount(3);
+        $this->patchJson("/api/contratos/{$a->id}/ejecutivo", ['usuario_id' => $this->empresa->id])->assertOk();
+        $this->assertSame($this->empresa->id, $a->fresh()->usuario_id);
+
+        Sanctum::actingAs($this->empresa);
+        $this->getJson('/api/contratos')->assertOk()->assertJsonCount(1);
+    }
 }

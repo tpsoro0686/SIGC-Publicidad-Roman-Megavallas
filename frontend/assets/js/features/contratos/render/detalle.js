@@ -6,7 +6,7 @@
 
 import { badgeEstado } from "./badges.js";
 
-export function renderDetalle(contrato, puedeAsignar = false) {
+export function renderDetalle(contrato, puedeAsignar = false, puedeGestionarContrato = true) {
 
     const contenedor = document.getElementById("detalleContratoBody");
 
@@ -40,7 +40,7 @@ export function renderDetalle(contrato, puedeAsignar = false) {
 
         <div class="sigc-detalle-seccion d-flex gap-2 flex-wrap">
 
-            ${contrato.estado === "Activo" ? `
+            ${contrato.estado === "Activo" && puedeGestionarContrato ? `
                 <button type="button" class="btn btn-outline-secondary btn-sm" id="btnFinalizarContrato" data-id="${contrato.id}">Finalizar antes</button>
             ` : ""}
 
@@ -48,9 +48,9 @@ export function renderDetalle(contrato, puedeAsignar = false) {
                 <button type="button" class="btn btn-outline-primary btn-sm" id="btnAsignarEjecutivo" data-id="${contrato.id}">${contrato.usuario ? "Cambiar ejecutivo" : "Asignar ejecutivo"}</button>
             ` : ""}
 
-            <button type="button" class="btn sigc-btn-success btn-sm" id="btnRenovarContrato" data-id="${contrato.id}">Renovar</button>
+            ${puedeGestionarContrato ? `<button type="button" class="btn sigc-btn-success btn-sm" id="btnRenovarContrato" data-id="${contrato.id}">Renovar</button>` : ""}
 
-            ${contrato.puede_eliminarse ? `
+            ${contrato.puede_eliminarse && puedeGestionarContrato ? `
                 <button type="button" class="btn btn-outline-danger btn-sm" id="btnEliminarContrato" data-id="${contrato.id}">Eliminar</button>
             ` : ""}
 

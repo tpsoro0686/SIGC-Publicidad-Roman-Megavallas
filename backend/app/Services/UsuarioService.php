@@ -35,6 +35,7 @@ class UsuarioService
             'password' => Hash::make($datos['password']),
             'rol_id' => $datos['rol_id'],
             'turno_portal' => $datos['turno_portal'] ?? null,
+            'tambien_ejecutivo' => (bool) ($datos['tambien_ejecutivo'] ?? false),
             'estado' => 'Activo',
         ]);
     }

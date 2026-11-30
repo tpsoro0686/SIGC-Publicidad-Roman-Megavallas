@@ -70,7 +70,7 @@ class AvisoService
         $rol = $usuario->rol?->nombre;
         $esEjecutivo = $rol === 'Ejecutivo';
         $soloContable = $rol === 'Contable';
-        $puedeActuar = in_array($rol, ['Administrador Sistema', 'Ejecutivo'], true);
+        $puedeActuar = $usuario->vende();
 
         $avisos = collect();
 

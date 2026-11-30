@@ -15,7 +15,7 @@ class Usuario extends Authenticatable
 
     protected $table = 'usuarios';
 
-    protected $fillable = ['rol_id', 'nombre', 'correo', 'password', 'estado', 'turno_portal'];
+    protected $fillable = ['rol_id', 'nombre', 'correo', 'password', 'estado', 'turno_portal', 'tambien_ejecutivo'];
 
     protected $hidden = ['password'];
 
@@ -23,6 +23,19 @@ class Usuario extends Authenticatable
     public function getAuthPasswordName(): string
     {
         return 'password';
+    }
+
+    /** ¿Puede vender (crear reservas y contratos)? Administrador Sistema, Ejecutivo, o administrador/dueño marcado como "también ejecutivo". */
+    public function vende(): bool
+    {
+        return in_array($this->rol?->nombre, ['Administrador Sistema', 'Ejecutivo'], true)
+            || ($this->tambien_ejecutivo && in_array($this->rol?->nombre, ['Administrador Empresa', 'Dueño'], true));
+    }
+
+    /** Quien vende pero no es Administrador Sistema solo modifica lo suyo (puede ver todo). */
+    public function soloGestionaLoPropio(): bool
+    {
+        return $this->vende() && $this->rol?->nombre !== 'Administrador Sistema';
     }
 
     public function rol(): BelongsTo

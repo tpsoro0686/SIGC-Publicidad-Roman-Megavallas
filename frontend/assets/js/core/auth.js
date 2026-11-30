@@ -81,6 +81,36 @@ export function tieneRol(...rolesPermitidos) {
  */
 export function puedeEscribir() {
 
-    return tieneRol("Administrador Sistema", "Ejecutivo");
+    return puedeVender();
+
+}
+
+/**
+ * ¿Puede vender (crear reservas y contratos)? Administrador Sistema, Ejecutivo,
+ * o administrador/dueño marcado como "también ejecutivo".
+ * @returns {boolean}
+ */
+export function puedeVender() {
+
+    return tieneRol("Administrador Sistema", "Ejecutivo")
+        || (tieneRol("Administrador Empresa", "Dueño") && !!getUser()?.tambien_ejecutivo);
+
+}
+
+/**
+ * ¿Puede modificar un contrato, reserva o entrada de espera cuyo ejecutivo tiene ese id?
+ * El Administrador Sistema todo; quien vende, solo lo suyo.
+ * @param {number|null|undefined} ejecutivoId
+ * @returns {boolean}
+ */
+export function puedeGestionar(ejecutivoId) {
+
+    if (tieneRol("Administrador Sistema")) {
+
+        return true;
+
+    }
+
+    return puedeVender() && ejecutivoId !== null && ejecutivoId !== undefined && getUser()?.id === ejecutivoId;
 
 }

@@ -89,7 +89,8 @@ class ContratoService
     /** Ejecutivos activos para elegir en la pantalla de asignación. */
     public function ejecutivos()
     {
-        return Usuario::whereHas('rol', fn ($q) => $q->where('nombre', 'Ejecutivo'))
+        return Usuario::query()
+            ->where(fn ($q) => $q->whereHas('rol', fn ($r) => $r->where('nombre', 'Ejecutivo'))->orWhere('tambien_ejecutivo', true))
             ->where('estado', 'Activo')
             ->orderBy('nombre')
             ->get(['id', 'nombre']);
@@ -103,7 +104,7 @@ class ContratoService
     {
         $ejecutivo = Usuario::whereKey($ejecutivoId)
             ->where('estado', 'Activo')
-            ->whereHas('rol', fn ($q) => $q->where('nombre', 'Ejecutivo'))
+            ->where(fn ($q) => $q->whereHas('rol', fn ($r) => $r->where('nombre', 'Ejecutivo'))->orWhere('tambien_ejecutivo', true))
             ->first();
 
         if (! $ejecutivo) {
@@ -176,7 +177,7 @@ class ContratoService
 
         public function verificarPropiedad(Contrato $contrato, Usuario $usuarioActual): void
     {
-        if ($usuarioActual->rol->nombre === 'Ejecutivo' && $contrato->usuario_id !== $usuarioActual->id) {
+        if ($usuarioActual->soloGestionaLoPropio() && $contrato->usuario_id !== $usuarioActual->id) {
 
             throw ValidationException::withMessages([
                 'contrato' => ['No tenés permiso sobre este contrato.'],

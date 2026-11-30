@@ -186,6 +186,8 @@ function actualizarCampoTurno() {
 
     document.getElementById("grupoUsuarioTurno").classList.toggle("d-none", rol?.nombre !== "Ejecutivo");
 
+    document.getElementById("grupoUsuarioTambienEjecutivo").classList.toggle("d-none", !["Administrador Empresa", "Dueño"].includes(rol?.nombre));
+
 }
 
 async function abrirEdicion(id) {
@@ -209,6 +211,8 @@ async function abrirEdicion(id) {
         document.getElementById("campoUsuarioRol").value = usuario.rol?.id ?? "";
 
         document.getElementById("campoUsuarioTurno").value = usuario.turno_portal ?? "";
+
+        document.getElementById("campoUsuarioTambienEjecutivo").checked = !!usuario.tambien_ejecutivo;
 
         actualizarCampoTurno();
 
@@ -295,6 +299,10 @@ async function manejarSubmitUsuario(evento) {
     const turnoVisible = !document.getElementById("grupoUsuarioTurno").classList.contains("d-none");
 
     datos.turno_portal = turnoVisible && campoTurno !== "" ? Number(campoTurno) : null;
+
+    const tambienVisible = !document.getElementById("grupoUsuarioTambienEjecutivo").classList.contains("d-none");
+
+    datos.tambien_ejecutivo = tambienVisible && document.getElementById("campoUsuarioTambienEjecutivo").checked;
 
     const password = document.getElementById("campoUsuarioPassword").value;
 

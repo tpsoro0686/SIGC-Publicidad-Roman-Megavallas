@@ -10,7 +10,7 @@ import { showError } from "./render/messages.js";
 
 import Toast from "../../components/toast/toast.js";
 
-import { tieneRol } from "../../core/auth.js";
+import { tieneRol, puedeGestionar } from "../../core/auth.js";
 
 import { mensajeDeError } from "../../components/cliente-datos/cliente-datos.js";
 
@@ -92,7 +92,7 @@ function filtradas() {
 
 function botonQuitar(entrada) {
 
-    if (entrada.estado !== "En espera" || !tieneRol("Administrador Sistema", "Ejecutivo")) {
+    if (entrada.estado !== "En espera" || !puedeGestionar(entrada.usuario?.id)) {
 
         return "";
 

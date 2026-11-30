@@ -5,6 +5,7 @@
  */
 
 import { badgeEstado } from "./badges.js";
+import { puedeGestionar } from "../../../core/auth.js";
 
 export function renderTabla(reservas) {
 
@@ -32,7 +33,7 @@ export function renderTabla(reservas) {
             <td>${badgeEstado(reserva.estado)}</td>
 
             <td class="text-end">
-                ${reserva.estado === "Activa" ? `
+                ${reserva.estado === "Activa" && puedeGestionar(reserva.usuario?.id) ? `
                     <button type="button" class="btn btn-sm btn-outline-secondary" data-cancelar="${reserva.id}">Cancelar</button>
                     <button type="button" class="btn btn-sm sigc-btn-success" data-convertir="${reserva.id}">Convertir</button>
                 ` : ""}
