@@ -153,6 +153,23 @@ class ListaEsperaTest extends TestCase
         Mail::assertSent(ListaEsperaAvisoMail::class, fn ($m) => $m->hasTo('ana@sigc.test'));
     }
 
+    public function test_la_valla_muestra_cuantos_clientes_estan_en_espera(): void
+    {
+        Sanctum::actingAs($this->ana);
+
+        $this->getJson("/api/vallas/{$this->valla->id}")->assertOk()->assertJsonPath('en_espera', 0);
+
+        $this->postJson('/api/lista-espera', $this->cuerpo())->assertCreated();
+        $this->postJson('/api/lista-espera', $this->cuerpo(['cliente_correo' => 'otro@correo.cr']))->assertCreated();
+
+        $this->getJson("/api/vallas/{$this->valla->id}")->assertJsonPath('en_espera', 2);
+
+        $lista = $this->getJson('/api/vallas')->assertOk()->json('data');
+        $this->assertSame(2, $lista[0]['en_espera']);
+
+        $this->getJson("/api/lista-espera?valla_id={$this->valla->id}&estado=En espera")->assertOk()->assertJsonCount(2);
+    }
+
     public function test_lista_visible_para_cualquier_rol_del_sistema(): void
     {
         $rol = Rol::create(['nombre' => 'Dueño', 'descripcion' => 'Dueño']);

@@ -132,6 +132,29 @@ function bloqueContrato(contrato) {
 
 }
 
+// Lista de espera: el contenido se llena aparte (se pide al servidor al abrir el detalle)
+function bloqueListaEspera(valla) {
+
+    if (!["Alquilada", "Reservada"].includes(valla.estado) && !valla.en_espera) {
+
+        return "";
+
+    }
+
+    return `
+        <div class="sigc-detalle-seccion">
+            <h4>Lista de espera</h4>
+            <div id="detalleListaEspera" class="small text-muted">Cargando...</div>
+            ${["Alquilada", "Reservada"].includes(valla.estado) ? `
+                <button type="button" class="btn btn-sm btn-outline-secondary mt-2" id="btnEsperaDetalle" data-espera-detalle="${valla.id}">
+                    Agregar cliente a la lista de espera
+                </button>
+            ` : ""}
+        </div>
+    `;
+
+}
+
 function bloqueFoto(fotos) {
 
     const primera = fotos && fotos.length > 0 ? fotos[0] : null;
@@ -146,6 +169,41 @@ function bloqueFoto(fotos) {
         <div class="sigc-flyer__foto sigc-flyer__foto--vacia">
             <i data-lucide="image-off"></i>
         </div>
+    `;
+
+}
+
+// Pinta la lista de espera dentro del detalle (nombre, ejecutivo y fecha; sin datos de contacto)
+export function renderListaEsperaDetalle(entradas) {
+
+    const caja = document.getElementById("detalleListaEspera");
+
+    if (!caja) {
+
+        return;
+
+    }
+
+    if (!entradas.length) {
+
+        caja.textContent = "Nadie en espera por esta valla.";
+
+        return;
+
+    }
+
+    caja.classList.remove("text-muted");
+
+    caja.innerHTML = `
+        <ol class="ps-3 mb-0">
+            ${entradas.map((e) => `
+                <li class="mb-1">
+                    <strong>${esc(e.cliente.nombre)}</strong>
+                    <span class="text-muted">· Ejecutivo: ${esc(e.usuario.nombre)} · desde ${formatearFecha(e.creada_en)}</span>
+                    ${e.nota ? `<div class="text-muted">${esc(e.nota)}</div>` : ""}
+                </li>
+            `).join("")}
+        </ol>
     `;
 
 }
@@ -237,6 +295,8 @@ export function renderDetalle(valla) {
         ${bloqueReserva(valla.reserva_activa)}
 
         ${bloqueContrato(valla.contrato_activo)}
+
+        ${bloqueListaEspera(valla)}
 
     `;
 

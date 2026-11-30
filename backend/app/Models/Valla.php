@@ -43,6 +43,11 @@ class Valla extends Model
         return $this->hasMany(FotoValla::class);
     }
 
+    public function listaEspera(): HasMany
+    {
+        return $this->hasMany(ListaEspera::class);
+    }
+
     public function reservas(): HasMany
     {
         return $this->hasMany(Reserva::class);

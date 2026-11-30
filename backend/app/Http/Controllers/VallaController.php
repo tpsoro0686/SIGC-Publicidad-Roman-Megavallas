@@ -46,7 +46,7 @@ class VallaController extends Controller
             'reservaActiva.usuario',
             'contratoActivo.cliente',
             'contratoActivo.usuario',
-        ));
+        )->loadCount(['listaEspera as en_espera_count' => fn ($query) => $query->where('estado', 'En espera')]));
     }
 
     public function update(UpdateVallaRequest $request, Valla $valla)

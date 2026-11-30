@@ -23,6 +23,7 @@ class VallaResource extends JsonResource
             'estado' => $this->estado,
             'ocupada_hasta' => $this->ocupada_hasta?->toDateString(),
             'ocupada_nota' => $this->ocupada_nota,
+            'en_espera' => (int) ($this->en_espera_count ?? 0),
             'provincia' => new ProvinciaResource($this->whenLoaded('provincia')),
             'fotos' => FotoVallaResource::collection($this->whenLoaded('fotos')),
             'reserva_activa' => $this->when($this->relationLoaded('reservaActiva') && $this->reservaActiva, function () {

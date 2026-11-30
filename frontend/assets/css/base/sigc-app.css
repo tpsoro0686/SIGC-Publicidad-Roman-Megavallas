@@ -353,6 +353,8 @@ body {
     font-weight: 600;
 }
 
+.sigc-badge--espera { background: var(--sigc-blue-bg); color: var(--sigc-blue); }
+
 .sigc-badge--disponible { background: var(--sigc-green-bg); color: var(--sigc-green); }
 
 .sigc-badge--reservada { background: var(--sigc-amber-bg); color: var(--sigc-amber); }

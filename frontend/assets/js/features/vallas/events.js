@@ -12,7 +12,7 @@ import { renderTabla } from "./render/tabla.js";
 
 import { renderTarjetas } from "./render/tarjetas.js";
 
-import { renderDetalle } from "./render/detalle.js";
+import { renderDetalle, renderListaEsperaDetalle } from "./render/detalle.js";
 
 import { showError, showSuccess } from "./render/messages.js";
 
@@ -542,6 +542,42 @@ function registrarFormularioNuevaValla() {
 
 }
 
+async function cargarListaEsperaDetalle(vallaId) {
+
+    if (!document.getElementById("detalleListaEspera")) {
+
+        return;
+
+    }
+
+    try {
+
+        const entradas = await listaEsperaApi.listar({ vallaId, estado: "En espera" });
+
+        if (vallasState.vallaSeleccionada?.id === vallaId) {
+
+            renderListaEsperaDetalle(entradas);
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        const caja = document.getElementById("detalleListaEspera");
+
+        if (caja) {
+
+            caja.textContent = "No se pudo cargar la lista de espera.";
+
+        }
+
+    }
+
+}
+
 async function abrirDetalle(id) {
 
     try {
@@ -551,6 +587,8 @@ async function abrirDetalle(id) {
         vallasState.vallaSeleccionada = valla;
 
         renderDetalle(valla);
+
+        cargarListaEsperaDetalle(valla.id);
 
         document.getElementById("panelDetalleValla").classList.add("is-open");
 
@@ -910,7 +948,15 @@ async function manejarSubmitEspera(evento) {
 
         bootstrap.Modal.getInstance(document.getElementById("modalEsperaValla")).hide();
 
-        showSuccess("Cliente agregado a la lista de espera. Puedes verla en Reservas → Lista de espera.");
+        showSuccess("Cliente agregado a la lista de espera.");
+
+        await cargarVallas();
+
+        if (vallasState.vallaSeleccionada?.id === datos.valla_id) {
+
+            cargarListaEsperaDetalle(datos.valla_id);
+
+        }
 
     }
 
@@ -1007,6 +1053,19 @@ function registrarFormularioReservarValla() {
     document.getElementById("formReservarValla").addEventListener("submit", manejarSubmitReservarValla);
 
     document.getElementById("formEsperaValla").addEventListener("submit", manejarSubmitEspera);
+
+    // Botón "Agregar cliente a la lista de espera" dentro del detalle de la valla
+    document.getElementById("detalleVallaBody").addEventListener("click", (evento) => {
+
+        const boton = evento.target.closest("[data-espera-detalle]");
+
+        if (boton) {
+
+            abrirEspera(Number(boton.dataset.esperaDetalle));
+
+        }
+
+    });
 
 }
 

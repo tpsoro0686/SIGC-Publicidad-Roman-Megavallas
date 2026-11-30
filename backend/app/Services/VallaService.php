@@ -26,6 +26,7 @@ class VallaService
     public function listar(?string $estado = null, ?int $provinciaId = null, ?string $busqueda = null, int $perPage = 20)
     {
         return Valla::with('provincia', 'fotos')
+            ->withCount(['listaEspera as en_espera_count' => fn ($query) => $query->where('estado', 'En espera')])
             ->when($estado, fn ($query) => $query->where('estado', $estado))
             ->when($provinciaId, fn ($query) => $query->where('provincia_id', $provinciaId))
             ->when($busqueda, function ($query) use ($busqueda) {

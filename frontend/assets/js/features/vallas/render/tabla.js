@@ -4,7 +4,7 @@
  * ==========================================
  */
 
-import { badgeEstado } from "./badges.js";
+import { badgeEstado, badgeEspera } from "./badges.js";
 
 export function renderTabla(vallas, vallaSeleccionadaId) {
 
@@ -22,7 +22,7 @@ export function renderTabla(vallas, vallaSeleccionadaId) {
 
             <td>${valla.tamano ?? "-"}</td>
 
-            <td>${badgeEstado(valla.estado)}</td>
+            <td>${badgeEstado(valla.estado)} ${badgeEspera(valla)}</td>
 
             <td class="text-end">
                 <div class="d-inline-flex gap-1">

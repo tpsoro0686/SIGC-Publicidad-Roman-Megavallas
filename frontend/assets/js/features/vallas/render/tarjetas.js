@@ -4,7 +4,7 @@
  * ==========================================
  */
 
-import { badgeEstado } from "./badges.js";
+import { badgeEstado, badgeEspera } from "./badges.js";
 
 export function renderTarjetas(vallas) {
 
@@ -16,7 +16,7 @@ export function renderTarjetas(vallas) {
 
             <div class="sigc-valla-card__top">
                 <span class="sigc-valla-card__codigo">${valla.codigo}</span>
-                ${badgeEstado(valla.estado)}
+                <span>${badgeEstado(valla.estado)} ${badgeEspera(valla)}</span>
             </div>
 
             <div class="sigc-valla-card__referencia">${valla.referencia}</div>

@@ -18,6 +18,21 @@ const CLASES_ESTADO = {
 
 };
 
+// Contador de clientes en lista de espera (si hay alguien esperando la valla)
+export function badgeEspera(valla) {
+
+    const total = Number(valla.en_espera) || 0;
+
+    if (total < 1) {
+
+        return "";
+
+    }
+
+    return `<span class="sigc-badge sigc-badge--espera" title="Clientes en lista de espera">${total} en espera</span>`;
+
+}
+
 export function badgeEstado(estado) {
 
     const clase = CLASES_ESTADO[estado] || "sigc-badge--mantenimiento";

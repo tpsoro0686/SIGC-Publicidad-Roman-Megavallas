@@ -16,6 +16,12 @@ export function listar(filtros = {}) {
 
     }
 
+    if (filtros.vallaId) {
+
+        params.set("valla_id", filtros.vallaId);
+
+    }
+
     if (filtros.soloMias) {
 
         params.set("solo_mias", "1");
