@@ -240,6 +240,13 @@ async function abrirEdicion(id) {
 
         document.getElementById("campoClienteDireccion").value = cliente.direccion ?? "";
 
+        document.getElementById("campoClienteContacto").value = cliente.contacto_nombre ?? "";
+
+        document.getElementById("campoClienteContactoTelefono").value = cliente.contacto_telefono ?? "";
+
+        // Los clientes cargados desde el control pueden no tener cédula todavía: al editar no es obligatoria
+        document.getElementById("campoClienteCedulaForm").required = false;
+
         document.querySelector("#modalNuevoCliente .modal-title").textContent = "Editar cliente";
 
         document.getElementById("btnGuardarCliente").textContent = "Guardar cambios";
@@ -272,13 +279,17 @@ async function manejarSubmitCliente(evento) {
 
         nombre: document.getElementById("campoClienteNombreForm").value.trim(),
 
-        cedula: document.getElementById("campoClienteCedulaForm").value.trim(),
+        cedula: document.getElementById("campoClienteCedulaForm").value.trim() || (clienteEditandoId ? null : ""),
 
         telefono: document.getElementById("campoClienteTelefono").value.trim() || null,
 
         correo: document.getElementById("campoClienteCorreo").value.trim() || null,
 
-        direccion: document.getElementById("campoClienteDireccion").value.trim() || null
+        direccion: document.getElementById("campoClienteDireccion").value.trim() || null,
+
+        contacto_nombre: document.getElementById("campoClienteContacto").value.trim() || null,
+
+        contacto_telefono: document.getElementById("campoClienteContactoTelefono").value.trim() || null
 
     };
 
@@ -451,6 +462,8 @@ function registrarFormularioCliente() {
         clienteEditandoId = null;
 
         document.getElementById("formNuevoCliente").reset();
+
+        document.getElementById("campoClienteCedulaForm").required = true;
 
         document.getElementById("formNuevoClienteError").classList.add("d-none");
 

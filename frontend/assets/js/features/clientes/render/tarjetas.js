@@ -17,6 +17,7 @@ export function renderTarjetas(clientes) {
 
             <div class="sigc-valla-card__meta">
                 <span>${cliente.telefono ?? "-"}</span>
+                ${cliente.contacto_nombre ? `<span>Contacto: ${cliente.contacto_nombre}${cliente.contacto_telefono ? ` · ${cliente.contacto_telefono}` : ""}</span>` : ""}
                 <span>${cliente.reservas_count} res. · ${cliente.contratos_count} contr.</span>
             </div>
 

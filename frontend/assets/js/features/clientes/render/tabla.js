@@ -14,6 +14,8 @@ export function renderTabla(clientes) {
 
             <td>${cliente.telefono ?? "-"}</td>
 
+            <td>${cliente.contacto_nombre ?? "-"}${cliente.contacto_telefono ? `<br><small class="text-muted">${cliente.contacto_telefono}</small>` : ""}</td>
+
             <td>${cliente.reservas_count} reserva(s) · ${cliente.contratos_count} contrato(s)</td>
 
             <td>${badgeEstado(cliente.estado)}</td>

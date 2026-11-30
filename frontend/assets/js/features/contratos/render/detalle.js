@@ -25,6 +25,7 @@ export function renderDetalle(contrato, puedeAsignar = false, puedeGestionarCont
             <dl class="sigc-detalle-lista">
                 <dt>Cliente</dt>
                 <dd>${contrato.cliente.nombre}</dd>
+                ${contrato.cliente.contacto_nombre ? `<dt>Contacto</dt><dd>${contrato.cliente.contacto_nombre}${contrato.cliente.contacto_telefono ? ` · ${contrato.cliente.contacto_telefono}` : ""}</dd>` : ""}
                 <dt>Ejecutivo</dt>
                 <dd>${contrato.usuario ? contrato.usuario.nombre : "Sin asignar"}</dd>
                 <dt>Monto total</dt>

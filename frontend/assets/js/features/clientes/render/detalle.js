@@ -109,6 +109,10 @@ export function renderDetalle(cliente) {
                 <dd>${cliente.correo ?? "No registrado"}</dd>
                 <dt>Dirección</dt>
                 <dd>${cliente.direccion ?? "No registrada"}</dd>
+                <dt>Persona de contacto</dt>
+                <dd>${cliente.contacto_nombre ?? "No registrada"}</dd>
+                <dt>Teléfono directo</dt>
+                <dd>${cliente.contacto_telefono ?? "No registrado"}</dd>
             </dl>
         </div>
 

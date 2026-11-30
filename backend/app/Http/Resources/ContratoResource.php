@@ -27,6 +27,8 @@ class ContratoResource extends JsonResource
             'cliente' => [
                 'id' => $this->cliente->id,
                 'nombre' => $this->cliente->nombre,
+                'contacto_nombre' => $this->cliente->contacto_nombre,
+                'contacto_telefono' => $this->cliente->contacto_telefono,
             ],
             'usuario' => $this->usuario ? [
                 'id' => $this->usuario->id,

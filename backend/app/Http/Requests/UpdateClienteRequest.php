@@ -16,10 +16,12 @@ class UpdateClienteRequest extends FormRequest
     {
         return [
             'nombre' => ['sometimes', 'string', 'max:150'],
-            'cedula' => ['sometimes', 'string', 'max:30', Rule::unique('clientes', 'cedula')->ignore($this->route('cliente'))],
+            'cedula' => ['sometimes', 'nullable', 'string', 'max:30', Rule::unique('clientes', 'cedula')->ignore($this->route('cliente'))],
             'telefono' => ['nullable', 'string', 'max:30'],
             'correo' => ['nullable', 'email', 'max:150'],
             'direccion' => ['nullable', 'string', 'max:255'],
+            'contacto_nombre' => ['nullable', 'string', 'max:150'],
+            'contacto_telefono' => ['nullable', 'string', 'max:30'],
             'estado' => ['sometimes', Rule::in(['Activo', 'Inactivo'])],
         ];
     }

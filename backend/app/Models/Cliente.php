@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Cliente extends Model
 {
-    protected $fillable = ['nombre', 'cedula', 'telefono', 'correo', 'direccion', 'estado'];
+    protected $fillable = ['nombre', 'cedula', 'telefono', 'correo', 'direccion', 'contacto_nombre', 'contacto_telefono', 'estado'];
 
     /** Datos que todo cliente debe tener completos para poder firmar un contrato. */
     public const CAMPOS_PARA_CONTRATO = ['cedula', 'telefono', 'correo', 'direccion'];

@@ -15,6 +15,8 @@ class ClienteResource extends JsonResource
             'telefono' => $this->telefono,
             'correo' => $this->correo,
             'direccion' => $this->direccion,
+            'contacto_nombre' => $this->contacto_nombre,
+            'contacto_telefono' => $this->contacto_telefono,
             'estado' => $this->estado,
             'datos_completos' => $this->datosCompletos(),
             'reservas_count' => $this->whenCounted('reservas'),

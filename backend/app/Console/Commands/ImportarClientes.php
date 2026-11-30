@@ -20,6 +20,8 @@ class ImportarClientes extends Command
         'telefono' => 'telefono',
         'correo' => 'correo',
         'direccion' => 'direccion',
+        'contacto' => 'contacto_nombre',
+        'telefono contacto' => 'contacto_telefono',
     ];
 
     public function handle(): int

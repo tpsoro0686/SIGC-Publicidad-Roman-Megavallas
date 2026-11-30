@@ -19,6 +19,8 @@ class StoreClienteRequest extends FormRequest
             'telefono' => ['nullable', 'string', 'max:30'],
             'correo' => ['nullable', 'email', 'max:150'],
             'direccion' => ['nullable', 'string', 'max:255'],
+            'contacto_nombre' => ['nullable', 'string', 'max:150'],
+            'contacto_telefono' => ['nullable', 'string', 'max:30'],
         ];
     }
 

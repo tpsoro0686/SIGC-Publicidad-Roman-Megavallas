@@ -149,6 +149,7 @@
                                     <th>Nombre</th>
                                     <th>Cédula</th>
                                     <th>Teléfono</th>
+                                    <th>Contacto</th>
                                     <th>Historial</th>
                                     <th>Estado</th>
                                     <th></th>
@@ -244,6 +245,16 @@
                         <div class="mb-3">
                             <label for="campoClienteDireccion" class="form-label">Dirección</label>
                             <input type="text" id="campoClienteDireccion" class="form-control">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="campoClienteContacto" class="form-label">Persona de contacto</label>
+                            <input type="text" id="campoClienteContacto" class="form-control" maxlength="150" placeholder="Nombre de quien nos atiende en la empresa">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="campoClienteContactoTelefono" class="form-label">Teléfono directo de la persona de contacto</label>
+                            <input type="text" id="campoClienteContactoTelefono" class="form-control" maxlength="30">
                         </div>
 
                         <div class="alert alert-danger d-none" id="formNuevoClienteError"></div>
