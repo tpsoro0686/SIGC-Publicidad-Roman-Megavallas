@@ -16,6 +16,18 @@ export function actualizar(datos) {
 
 }
 
+export function actualizarDiasReserva(dias) {
+
+    return http.request("/configuracion/dias-reserva", {
+
+        method: "PATCH",
+
+        body: JSON.stringify({ dias_reserva: dias })
+
+    });
+
+}
+
 export async function actualizarLogo(archivo) {
 
     const formData = new FormData();

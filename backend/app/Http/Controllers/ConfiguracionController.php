@@ -24,6 +24,17 @@ class ConfiguracionController extends Controller
         return response()->json($configuracion);
     }
 
+    public function actualizarDiasReserva(Request $request)
+    {
+        $datos = $request->validate([
+            'dias_reserva' => ['required', 'integer', 'min:1', 'max:60'],
+        ]);
+
+        return response()->json(
+            $this->configuracionService->actualizarDiasReserva($request->user(), (int) $datos['dias_reserva'])
+        );
+    }
+
     public function actualizarLogo(Request $request)
     {
         $request->validate([

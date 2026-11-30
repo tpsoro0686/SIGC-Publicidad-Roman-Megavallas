@@ -130,6 +130,7 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa'])->prefix('configuracion')->group(function () {
     Route::get('/', [ConfiguracionController::class, 'show']);
     Route::get('/salud', [ConfiguracionController::class, 'salud']);
+    Route::patch('/dias-reserva', [ConfiguracionController::class, 'actualizarDiasReserva']);
 });
 
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema'])->prefix('configuracion')->group(function () {
