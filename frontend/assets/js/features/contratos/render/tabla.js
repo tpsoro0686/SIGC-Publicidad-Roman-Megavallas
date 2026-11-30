@@ -16,7 +16,9 @@ export function renderTabla(contratos) {
 
             <td>$${Number(contrato.monto_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
 
-            <td>${contrato.fecha_fin}</td>
+            <td>${contrato.fecha_fin || "Indefinido"}</td>
+
+            <td>${contrato.usuario ? contrato.usuario.nombre : '<span class="text-muted">Sin asignar</span>'}</td>
 
             <td>${badgeEstado(contrato.estado)}</td>
 

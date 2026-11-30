@@ -6,7 +6,7 @@
 
 import { badgeEstado } from "./badges.js";
 
-export function renderDetalle(contrato) {
+export function renderDetalle(contrato, puedeAsignar = false) {
 
     const contenedor = document.getElementById("detalleContratoBody");
 
@@ -26,15 +26,15 @@ export function renderDetalle(contrato) {
                 <dt>Cliente</dt>
                 <dd>${contrato.cliente.nombre}</dd>
                 <dt>Ejecutivo</dt>
-                <dd>${contrato.usuario.nombre}</dd>
+                <dd>${contrato.usuario ? contrato.usuario.nombre : "Sin asignar"}</dd>
                 <dt>Monto total</dt>
                 <dd>$${Number(contrato.monto_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}</dd>
                 <dt>Monto mensual</dt>
                 <dd>$${Number(contrato.monto_mensual).toLocaleString("en-US", { minimumFractionDigits: 2 })}</dd>
                 <dt>Plazo</dt>
-                <dd>${contrato.plazo_meses} meses</dd>
+                <dd>${contrato.plazo_meses ? `${contrato.plazo_meses} meses` : "Indefinido"}</dd>
                 <dt>Vigencia</dt>
-                <dd>${contrato.fecha_inicio} &rarr; ${contrato.fecha_fin}</dd>
+                <dd>${contrato.fecha_inicio || "-"} &rarr; ${contrato.fecha_fin || "Indefinido"}</dd>
             </dl>
         </div>
 
@@ -42,6 +42,10 @@ export function renderDetalle(contrato) {
 
             ${contrato.estado === "Activo" ? `
                 <button type="button" class="btn btn-outline-secondary btn-sm" id="btnFinalizarContrato" data-id="${contrato.id}">Finalizar antes</button>
+            ` : ""}
+
+            ${puedeAsignar ? `
+                <button type="button" class="btn btn-outline-primary btn-sm" id="btnAsignarEjecutivo" data-id="${contrato.id}">${contrato.usuario ? "Cambiar ejecutivo" : "Asignar ejecutivo"}</button>
             ` : ""}
 
             <button type="button" class="btn sigc-btn-success btn-sm" id="btnRenovarContrato" data-id="${contrato.id}">Renovar</button>

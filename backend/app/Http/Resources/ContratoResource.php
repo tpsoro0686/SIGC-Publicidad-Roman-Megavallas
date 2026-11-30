@@ -14,6 +14,7 @@ class ContratoResource extends JsonResource
             'estado' => $this->estado,
             'monto_usd' => (float) $this->monto_usd,
             'monto_mensual' => $this->monto_mensual,
+            'indefinido' => (bool) $this->indefinido,
             'plazo_meses' => $this->plazo_meses,
             'fecha_inicio' => $this->fecha_inicio?->format('Y-m-d'),
             'fecha_fin' => $this->fecha_fin?->format('Y-m-d'),
@@ -27,10 +28,10 @@ class ContratoResource extends JsonResource
                 'id' => $this->cliente->id,
                 'nombre' => $this->cliente->nombre,
             ],
-            'usuario' => [
+            'usuario' => $this->usuario ? [
                 'id' => $this->usuario->id,
                 'nombre' => $this->usuario->nombre,
-            ],
+            ] : null,
         ];
     }
 }

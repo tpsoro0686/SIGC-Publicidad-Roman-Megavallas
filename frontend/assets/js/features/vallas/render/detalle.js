@@ -102,13 +102,19 @@ function bloqueContrato(contrato) {
 
     }
 
-    const vencido = contrato.dias_restantes < 0;
+    const indefinido = contrato.dias_restantes === null || contrato.dias_restantes === undefined;
 
-    const textoRestante = vencido
+    const vencido = !indefinido && contrato.dias_restantes < 0;
 
-        ? `Vencido hace ${Math.abs(contrato.dias_restantes)} día(s)`
+    const textoRestante = indefinido
 
-        : `${contrato.dias_restantes} día(s) restantes`;
+        ? "Indefinido (sin fecha de término)"
+
+        : vencido
+
+            ? `Vencido hace ${Math.abs(contrato.dias_restantes)} día(s)`
+
+            : `${contrato.dias_restantes} día(s) restantes`;
 
     return `
 
@@ -118,11 +124,11 @@ function bloqueContrato(contrato) {
                 <dt>Cliente</dt>
                 <dd>${contrato.cliente}</dd>
                 <dt>Ejecutivo</dt>
-                <dd>${contrato.ejecutivo}</dd>
+                <dd>${contrato.ejecutivo || "Sin asignar"}</dd>
                 <dt>Monto</dt>
-                <dd>${formatearMoneda(contrato.monto_usd)} / ${contrato.plazo_meses} meses</dd>
+                <dd>${formatearMoneda(contrato.monto_usd)}${contrato.plazo_meses ? ` / ${contrato.plazo_meses} meses` : ""}</dd>
                 <dt>Vigencia</dt>
-                <dd>${formatearFecha(contrato.fecha_inicio)} &rarr; ${formatearFecha(contrato.fecha_fin)}</dd>
+                <dd>${formatearFecha(contrato.fecha_inicio)} &rarr; ${contrato.fecha_fin ? formatearFecha(contrato.fecha_fin) : "Indefinido"}</dd>
                 <dt>Tiempo restante</dt>
                 <dd class="${vencido ? "text-danger fw-bold" : ""}">${textoRestante}</dd>
             </dl>

@@ -17,7 +17,8 @@ export function renderTarjetas(contratos) {
 
             <div class="sigc-valla-card__meta">
                 <span>$${Number(contrato.monto_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}</span>
-                <span>Vence: ${contrato.fecha_fin}</span>
+                <span>Vence: ${contrato.fecha_fin || "Indefinido"}</span>
+                <span>${contrato.usuario ? contrato.usuario.nombre : "Sin asignar"}</span>
             </div>
 
         </div>

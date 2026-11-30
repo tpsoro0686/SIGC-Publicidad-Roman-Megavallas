@@ -133,9 +133,9 @@ class ReporteService
             ->get();
 
         $filas = $contratos->map(fn ($c) => [
-            $c->codigo, $c->valla->codigo, $c->cliente->nombre, $c->usuario->nombre,
-            '$' . number_format($c->monto_usd, 2), $c->plazo_meses,
-            $c->fecha_inicio->format('Y-m-d'), $c->fecha_fin->format('Y-m-d'), $c->estado,
+            $c->codigo, $c->valla->codigo, $c->cliente->nombre, $c->usuario?->nombre ?? 'Sin asignar',
+            '$' . number_format($c->monto_usd, 2), $c->plazo_meses ?? 'Indefinido',
+            $c->fecha_inicio?->format('Y-m-d') ?? '', $c->fecha_fin?->format('Y-m-d') ?? 'Indefinido', $c->estado,
         ])->all();
 
         return [

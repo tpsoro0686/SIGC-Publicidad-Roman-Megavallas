@@ -36,12 +36,13 @@ class VallaResource extends JsonResource
             'contrato_activo' => $this->when($this->relationLoaded('contratoActivo') && $this->contratoActivo, function () {
                 return [
                     'cliente' => $this->contratoActivo->cliente->nombre,
-                    'ejecutivo' => $this->contratoActivo->usuario->nombre,
+                    'ejecutivo' => $this->contratoActivo->usuario?->nombre,
+                    'indefinido' => (bool) $this->contratoActivo->indefinido,
                     'monto_usd' => $this->contratoActivo->monto_usd,
                     'plazo_meses' => $this->contratoActivo->plazo_meses,
                     'fecha_inicio' => $this->contratoActivo->fecha_inicio,
                     'fecha_fin' => $this->contratoActivo->fecha_fin,
-                    'dias_restantes' => (int) now()->diffInDays($this->contratoActivo->fecha_fin, false),
+                    'dias_restantes' => $this->contratoActivo->fecha_fin ? (int) now()->diffInDays($this->contratoActivo->fecha_fin, false) : null,
                 ];
             }),
 

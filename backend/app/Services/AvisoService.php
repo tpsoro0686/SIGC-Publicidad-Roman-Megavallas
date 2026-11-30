@@ -167,7 +167,7 @@ class AvisoService
                     'contrato_por_vencer',
                     $dias <= 7 ? 'alta' : ($dias <= 15 ? 'media' : 'baja'),
                     "El contrato de {$contrato->valla->codigo} {$cuando}",
-                    "Cliente: {$contrato->cliente->nombre} · Ejecutivo: {$contrato->usuario->nombre}",
+                    "Cliente: {$contrato->cliente->nombre} · Ejecutivo: ".($contrato->usuario?->nombre ?? 'sin asignar'),
                     $contrato->fecha_fin,
                     "../contratos/contratos.html?ver={$contrato->id}",
                     $puedeActuar ? [

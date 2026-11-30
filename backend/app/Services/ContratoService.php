@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Cliente;
+use App\Models\Bitacora;
 use App\Models\Configuracion;
 use App\Models\Contrato;
 use App\Models\Reserva;
@@ -85,6 +86,48 @@ class ContratoService
         });
     }
 
+    /** Ejecutivos activos para elegir en la pantalla de asignación. */
+    public function ejecutivos()
+    {
+        return Usuario::whereHas('rol', fn ($q) => $q->where('nombre', 'Ejecutivo'))
+            ->where('estado', 'Activo')
+            ->orderBy('nombre')
+            ->get(['id', 'nombre']);
+    }
+
+    /**
+     * Asigna el ejecutivo de un contrato; con $todosDelCliente también a los demás contratos de ese cliente.
+     * Devuelve cuántos contratos se cambiaron.
+     */
+    public function asignarEjecutivo(Contrato $contrato, int $ejecutivoId, bool $todosDelCliente, Usuario $quien): int
+    {
+        $ejecutivo = Usuario::whereKey($ejecutivoId)
+            ->where('estado', 'Activo')
+            ->whereHas('rol', fn ($q) => $q->where('nombre', 'Ejecutivo'))
+            ->first();
+
+        if (! $ejecutivo) {
+
+            throw ValidationException::withMessages([
+                'usuario_id' => ['Elige un ejecutivo activo.'],
+            ]);
+
+        }
+
+        $cambiados = Contrato::query()
+            ->when($todosDelCliente, fn ($q) => $q->where('cliente_id', $contrato->cliente_id), fn ($q) => $q->whereKey($contrato->id))
+            ->update(['usuario_id' => $ejecutivo->id]);
+
+        Bitacora::create([
+            'usuario_id' => $quien->id,
+            'modulo' => 'Contratos',
+            'accion' => 'Asignacion de ejecutivo',
+            'descripcion' => "{$cambiados} contrato(s) de {$contrato->cliente->nombre} asignados a {$ejecutivo->nombre}",
+        ]);
+
+        return $cambiados;
+    }
+
     public function finalizarAntes(Contrato $contrato): Contrato
     {
         if ($contrato->estado !== 'Activo') {
@@ -123,6 +166,7 @@ class ContratoService
             'fecha_fin' => $fechaFin,
             'monto_usd' => $datos['monto_usd'] ?? $contrato->monto_usd,
             'estado' => 'Activo',
+            'indefinido' => false,
         ]);
 
         $contrato->valla->update(['estado' => 'Alquilada']);

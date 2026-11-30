@@ -153,6 +153,7 @@ class DashboardService
     {
         return Contrato::query()
             ->whereBetween('fecha_inicio', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
+            ->whereNotNull('usuario_id')
             ->selectRaw('usuario_id, COUNT(*) as contratos, SUM(monto_usd) as monto_vendido')
             ->groupBy('usuario_id')
             ->orderByDesc('monto_vendido')

@@ -29,6 +29,31 @@ class ContratoController extends Controller
         return new ContratoResource($contrato);
     }
 
+    public function ejecutivos()
+    {
+        return response()->json($this->contratoService->ejecutivos());
+    }
+
+    public function asignarEjecutivo(Request $request, Contrato $contrato)
+    {
+        $datos = $request->validate([
+            'usuario_id' => ['required', 'integer'],
+            'todos_del_cliente' => ['sometimes', 'boolean'],
+        ]);
+
+        $cambiados = $this->contratoService->asignarEjecutivo(
+            $contrato,
+            (int) $datos['usuario_id'],
+            (bool) ($datos['todos_del_cliente'] ?? false),
+            $request->user(),
+        );
+
+        return response()->json([
+            'cambiados' => $cambiados,
+            'contrato' => new ContratoResource($contrato->fresh()->load('valla', 'cliente', 'usuario')),
+        ]);
+    }
+
     public function show(Contrato $contrato)
     {
         return new ContratoResource($contrato->load('valla', 'cliente', 'usuario'));

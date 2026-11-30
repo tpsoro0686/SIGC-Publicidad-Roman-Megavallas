@@ -144,6 +144,11 @@
                     <option value="Activo">Activo</option>
                     <option value="Finalizado">Finalizado</option>
                 </select>
+
+                <select id="filtroEjecutivo" class="form-select sigc-select">
+                    <option value="">Ejecutivo: Todos</option>
+                    <option value="sin">Sin asignar</option>
+                </select>
             </div>
 
             <!-- Layout: listado + detalle -->
@@ -160,6 +165,7 @@
                                     <th>Cliente</th>
                                     <th>Monto</th>
                                     <th>Vence</th>
+                                    <th>Ejecutivo</th>
                                     <th>Estado</th>
                                     <th></th>
                                 </tr>
@@ -252,6 +258,44 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn sigc-btn-primary">Crear contrato</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Asignar ejecutivo -->
+    <div class="modal fade" id="modalAsignarEjecutivo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Asignar ejecutivo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <form id="formAsignarEjecutivo">
+                    <div class="modal-body">
+
+                        <p class="mb-3" id="textoAsignarEjecutivo"></p>
+
+                        <div class="mb-3">
+                            <label for="campoAsignarEjecutivo" class="form-label">Ejecutivo</label>
+                            <select id="campoAsignarEjecutivo" class="form-select" required></select>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="campoAsignarTodos" checked>
+                            <label class="form-check-label" for="campoAsignarTodos" id="etiquetaAsignarTodos">Aplicar a todos los contratos de este cliente</label>
+                        </div>
+
+                        <div class="alert alert-danger d-none" id="formAsignarEjecutivoError"></div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn sigc-btn-primary">Guardar</button>
                     </div>
                 </form>
 

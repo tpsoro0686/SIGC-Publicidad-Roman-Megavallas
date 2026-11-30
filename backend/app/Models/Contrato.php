@@ -9,13 +9,14 @@ class Contrato extends Model
 {
     protected $fillable = [
         'reserva_id', 'valla_id', 'cliente_id', 'usuario_id',
-        'codigo', 'monto_usd', 'plazo_meses', 'fecha_inicio', 'fecha_fin', 'estado',
+        'codigo', 'monto_usd', 'plazo_meses', 'fecha_inicio', 'fecha_fin', 'estado', 'indefinido',
     ];
 
     protected $casts = [
         'fecha_inicio' => 'date',
         'fecha_fin' => 'date',
         'monto_usd' => 'decimal:2',
+        'indefinido' => 'boolean',
     ];
 
     public function reserva(): BelongsTo
@@ -51,6 +52,11 @@ class Contrato extends Model
     // Solo un Administrador puede eliminar, y solo si el plazo ya finalizo.
     public function puedeEliminarse(): bool
     {
+        // Un contrato indefinido no tiene fecha de término: solo se borra si ya está finalizado
+        if (! $this->fecha_fin) {
+            return $this->estado === 'Finalizado';
+        }
+
         return $this->fecha_fin->isPast();
     }
 }

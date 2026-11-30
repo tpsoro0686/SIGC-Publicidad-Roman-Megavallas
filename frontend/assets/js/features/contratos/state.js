@@ -8,7 +8,9 @@ const contratosState = {
 
         busqueda: "",
 
-        estado: ""
+        estado: "",
+
+        ejecutivo: ""
 
     }
 

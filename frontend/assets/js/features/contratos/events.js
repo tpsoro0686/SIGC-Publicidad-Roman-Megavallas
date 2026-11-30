@@ -26,6 +26,113 @@ import { montarDatosCliente, leerDatosCliente, mensajeDeError } from "../../comp
 
 let contratoRenovandoId = null;
 
+let contratoAsignandoId = null;
+
+function puedeAsignarEjecutivo() {
+
+    return tieneRol("Administrador Sistema", "Administrador Empresa");
+
+}
+
+async function cargarEjecutivosParaFiltro() {
+
+    if (!puedeAsignarEjecutivo()) {
+
+        document.getElementById("filtroEjecutivo").classList.add("d-none");
+
+        return;
+
+    }
+
+    try {
+
+        const ejecutivos = await api.listarEjecutivos();
+
+        const filtro = document.getElementById("filtroEjecutivo");
+
+        ejecutivos.forEach((e) => filtro.insertAdjacentHTML("beforeend", `<option value="${e.id}">${e.nombre}</option>`));
+
+        contratosState.ejecutivos = ejecutivos;
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
+
+}
+
+async function abrirAsignar(id) {
+
+    contratoAsignandoId = id;
+
+    const contrato = contratosState.contratos.find((c) => c.id === id) || await api.obtener(id);
+
+    if (!contratosState.ejecutivos) {
+
+        contratosState.ejecutivos = await api.listarEjecutivos();
+
+    }
+
+    const campo = document.getElementById("campoAsignarEjecutivo");
+
+    campo.innerHTML = `<option value="">Elige un ejecutivo...</option>` + contratosState.ejecutivos
+        .map((e) => `<option value="${e.id}" ${contrato.usuario && contrato.usuario.id === e.id ? "selected" : ""}>${e.nombre}</option>`)
+        .join("");
+
+    const delCliente = contratosState.contratos.filter((c) => c.cliente.id === contrato.cliente.id).length || 1;
+
+    document.getElementById("textoAsignarEjecutivo").textContent = `Contrato ${contrato.codigo} · ${contrato.cliente.nombre}`;
+
+    document.getElementById("etiquetaAsignarTodos").textContent = `Aplicar a todos los contratos de ${contrato.cliente.nombre} (${delCliente})`;
+
+    document.getElementById("campoAsignarTodos").checked = delCliente > 1;
+
+    document.getElementById("formAsignarEjecutivoError").classList.add("d-none");
+
+    new bootstrap.Modal(document.getElementById("modalAsignarEjecutivo")).show();
+
+}
+
+async function manejarSubmitAsignar(evento) {
+
+    evento.preventDefault();
+
+    const errorBox = document.getElementById("formAsignarEjecutivoError");
+
+    errorBox.classList.add("d-none");
+
+    try {
+
+        const respuesta = await api.asignarEjecutivo(contratoAsignandoId, {
+            usuario_id: Number(document.getElementById("campoAsignarEjecutivo").value),
+            todos_del_cliente: document.getElementById("campoAsignarTodos").checked
+        });
+
+        bootstrap.Modal.getInstance(document.getElementById("modalAsignarEjecutivo")).hide();
+
+        mostrarMensajeExito(`${respuesta.cambiados} contrato(s)`);
+
+        await cargarContratos();
+
+        abrirDetalle(contratoAsignandoId);
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        errorBox.textContent = mensajeDeError(error, "No se pudo asignar el ejecutivo.");
+
+        errorBox.classList.remove("d-none");
+
+    }
+
+}
+
 function mostrarMensajeExito(texto) {
 
     const mensaje = document.createElement("div");
@@ -57,6 +164,19 @@ function mostrarMensajeExito(texto) {
 function aplicarFiltroLocal(contratos) {
 
     const termino = contratosState.filtros.busqueda.trim().toLowerCase();
+
+    const ejecutivo = contratosState.filtros.ejecutivo;
+
+    if (ejecutivo === "sin") {
+
+        contratos = contratos.filter((contrato) => !contrato.usuario);
+
+    }
+    else if (ejecutivo) {
+
+        contratos = contratos.filter((contrato) => contrato.usuario && String(contrato.usuario.id) === ejecutivo);
+
+    }
 
     if (!termino) {
 
@@ -160,7 +280,7 @@ async function abrirDetalle(id) {
 
         const contrato = await api.obtener(id);
 
-        renderDetalle(contrato);
+        renderDetalle(contrato, puedeAsignarEjecutivo());
 
         document.getElementById("panelDetalleContrato").classList.add("is-open");
 
@@ -352,6 +472,14 @@ function registrarClicksDetalle() {
 
         const botonEliminar = evento.target.closest("#btnEliminarContrato");
 
+        const botonAsignar = evento.target.closest("#btnAsignarEjecutivo");
+
+        if (botonAsignar) {
+
+            abrirAsignar(Number(botonAsignar.dataset.id));
+
+        }
+
         if (botonFinalizar) {
 
             manejarFinalizar(Number(botonFinalizar.dataset.id));
@@ -385,6 +513,14 @@ function registrarFiltros() {
         clearTimeout(temporizador);
 
         temporizador = setTimeout(renderizarListado, 250);
+
+    });
+
+    document.getElementById("filtroEjecutivo").addEventListener("change", (evento) => {
+
+        contratosState.filtros.ejecutivo = evento.target.value;
+
+        renderizarListado();
 
     });
 
@@ -529,6 +665,8 @@ function registrarFormularioRenovar() {
 
     document.getElementById("formRenovarContrato").addEventListener("submit", manejarSubmitRenovar);
 
+    document.getElementById("formAsignarEjecutivo").addEventListener("submit", manejarSubmitAsignar);
+
 }
 
 export function registerEvents() {
@@ -563,6 +701,8 @@ export function registerEvents() {
     registrarFormularioRenovar();
 
     registrarFormularioNuevoContrato();
+
+    cargarEjecutivosParaFiltro();
 
     cargarResumen();
 

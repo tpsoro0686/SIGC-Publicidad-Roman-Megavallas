@@ -76,9 +76,9 @@ function bloqueContratos(contratos) {
             </div>
             <dl class="sigc-detalle-lista">
                 <dt>Monto</dt>
-                <dd>$${Number(contrato.monto_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })} / ${contrato.plazo_meses} meses</dd>
+                <dd>$${Number(contrato.monto_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}${contrato.plazo_meses ? ` / ${contrato.plazo_meses} meses` : ""}</dd>
                 <dt>Vigencia</dt>
-                <dd>${contrato.fecha_inicio} &rarr; ${contrato.fecha_fin}</dd>
+                <dd>${contrato.fecha_inicio || "-"} &rarr; ${contrato.fecha_fin || "Indefinido"}</dd>
             </dl>
         </div>
 

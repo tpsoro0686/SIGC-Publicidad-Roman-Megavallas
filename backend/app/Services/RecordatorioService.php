@@ -32,6 +32,7 @@ class RecordatorioService
 
         Contrato::with('usuario', 'cliente', 'valla')
             ->where('estado', 'Activo')
+            ->whereNotNull('fecha_fin') // los contratos indefinidos no vencen: no hay recordatorios
             ->get()
             ->each(function (Contrato $contrato) use ($administradoresEmpresa, &$enviados) {
 
@@ -41,15 +42,32 @@ class RecordatorioService
 
                 $esHito = $incluirAdmins || in_array($dias, self::DIAS_SOLO_EJECUTIVO, true);
 
-                if (! $esHito || ! $contrato->usuario?->correo) {
+                if (! $esHito) {
 
                     return;
 
                 }
 
-                 $correo = Mail::to([
-                    ['email' => $contrato->usuario->correo, 'name' => $contrato->usuario->nombre],
-                ]);
+                // Sin ejecutivo asignado, el aviso va a los Administradores de Empresa para que no se pierda
+                if ($contrato->usuario?->correo) {
+
+                    $destinatarios = [['email' => $contrato->usuario->correo, 'name' => $contrato->usuario->nombre]];
+
+                } else {
+
+                    $destinatarios = $administradoresEmpresa->map(fn ($admin) => ['email' => $admin->correo, 'name' => $admin->nombre])->all();
+
+                    $incluirAdmins = false;
+
+                }
+
+                if (! $destinatarios) {
+
+                    return;
+
+                }
+
+                $correo = Mail::to($destinatarios);
 
                 if ($incluirAdmins && $administradoresEmpresa->isNotEmpty()) {
 

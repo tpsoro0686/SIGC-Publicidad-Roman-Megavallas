@@ -66,6 +66,24 @@ export function eliminar(id) {
 
 }
 
+export function listarEjecutivos() {
+
+    return http.get("/contratos/ejecutivos");
+
+}
+
+export function asignarEjecutivo(id, datos) {
+
+    return http.request(`/contratos/${id}/ejecutivo`, {
+
+        method: "PATCH",
+
+        body: JSON.stringify(datos)
+
+    });
+
+}
+
 export function listarVallasDisponibles() {
 
     return http.get("/vallas?estado=Disponible");
