@@ -111,6 +111,13 @@ export function requireAuth() {
 
         }
 
+        // Configuración solo la ven los administradores.
+        if (!tieneRol("Administrador Sistema", "Administrador Empresa")) {
+
+            document.querySelectorAll("[data-solo-admins]").forEach((enlace) => enlace.remove());
+
+        }
+
         if (!puedeEscribir()) {
 
             document.body.classList.add("sigc-solo-lectura");
