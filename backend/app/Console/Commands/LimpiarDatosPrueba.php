@@ -12,9 +12,10 @@ use Illuminate\Support\Facades\Storage;
 class LimpiarDatosPrueba extends Command
 {
     protected $signature = 'sigc:limpiar-datos-prueba
-                            {--force : No pedir confirmación escrita}';
+                            {--force : No pedir confirmación escrita}
+                            {--conservar-usuarios : No borrar los usuarios (ni sus sesiones) y no crear administrador}';
 
-    protected $description = 'Borra TODOS los datos de prueba (incluidos los usuarios) y crea el administrador real. Conserva roles, provincias y configuración.';
+    protected $description = 'Borra los datos de prueba y crea el administrador real. Con --conservar-usuarios deja los usuarios como están. Conserva roles, provincias y configuración.';
 
     /** Tablas que se vacían por completo (se desactivan las llaves foráneas). */
     private const TABLAS = [
@@ -22,6 +23,8 @@ class LimpiarDatosPrueba extends Command
         'pagos_portal',
         'solicitud_portal_vallas',
         'solicitudes_portal',
+        'lista_espera',
+        'avisos_leidos',
         'reportes',
         'contratos',
         'reservas',
@@ -46,40 +49,47 @@ class LimpiarDatosPrueba extends Command
             return self::FAILURE;
         }
 
-        $this->info('Se CONSERVAN: roles, provincias y configuración.');
+        $conservar = (bool) $this->option('conservar-usuarios');
+        $tablas = $this->tablasABorrar($conservar);
+
+        $this->info('Se CONSERVAN: roles, provincias, configuración'.($conservar ? ' y USUARIOS.' : '.'));
         $this->newLine();
         $this->info('Se BORRAN:');
 
-        foreach (self::TABLAS as $tabla) {
+        foreach ($tablas as $tabla) {
             if (Schema::hasTable($tabla)) {
                 $this->line(sprintf('  - %-24s %d registro(s)', $tabla, DB::table($tabla)->count()));
             }
         }
 
-        $this->newLine();
-        $this->info('Como se borran todos los usuarios, hay que crear el administrador con el que vas a entrar.');
+        $nombre = $correo = $password = null;
 
-        $nombre = trim((string) $this->ask('Nombre del administrador'));
-        $correo = trim((string) $this->ask('Correo del administrador'));
+        if (! $conservar) {
+            $this->newLine();
+            $this->info('Como se borran todos los usuarios, hay que crear el administrador con el que vas a entrar.');
 
-        if ($nombre === '' || ! filter_var($correo, FILTER_VALIDATE_EMAIL)) {
-            $this->error('Nombre o correo inválido. No se borró nada.');
+            $nombre = trim((string) $this->ask('Nombre del administrador'));
+            $correo = trim((string) $this->ask('Correo del administrador'));
 
-            return self::FAILURE;
-        }
+            if ($nombre === '' || ! filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+                $this->error('Nombre o correo inválido. No se borró nada.');
 
-        $password = (string) $this->secret('Contraseña (mínimo 8 caracteres)');
+                return self::FAILURE;
+            }
 
-        if (strlen($password) < 8) {
-            $this->error('La contraseña es demasiado corta. No se borró nada.');
+            $password = (string) $this->secret('Contraseña (mínimo 8 caracteres)');
 
-            return self::FAILURE;
-        }
+            if (strlen($password) < 8) {
+                $this->error('La contraseña es demasiado corta. No se borró nada.');
 
-        if ($password !== (string) $this->secret('Repite la contraseña')) {
-            $this->error('Las contraseñas no coinciden. No se borró nada.');
+                return self::FAILURE;
+            }
 
-            return self::FAILURE;
+            if ($password !== (string) $this->secret('Repite la contraseña')) {
+                $this->error('Las contraseñas no coinciden. No se borró nada.');
+
+                return self::FAILURE;
+            }
         }
 
         if (! $this->option('force')) {
@@ -105,13 +115,20 @@ class LimpiarDatosPrueba extends Command
         Schema::disableForeignKeyConstraints();
 
         try {
-            foreach (self::TABLAS as $tabla) {
+            foreach ($tablas as $tabla) {
                 if (Schema::hasTable($tabla)) {
                     DB::table($tabla)->truncate();
                 }
             }
         } finally {
             Schema::enableForeignKeyConstraints();
+        }
+
+        if ($conservar) {
+            $this->newLine();
+            $this->info('Listo. Datos de prueba eliminados. Los usuarios siguen igual.');
+
+            return self::SUCCESS;
         }
 
         DB::table('usuarios')->insert([
@@ -128,5 +145,16 @@ class LimpiarDatosPrueba extends Command
         $this->info("Listo. Datos de prueba eliminados. Ya puedes entrar con {$correo}.");
 
         return self::SUCCESS;
+    }
+
+    /** @return list<string> */
+    private function tablasABorrar(bool $conservarUsuarios): array
+    {
+        if (! $conservarUsuarios) {
+            return self::TABLAS;
+        }
+
+        // Los usuarios y sus sesiones (tokens) se quedan. Las marcas de avisos leídos sí se borran: los números de ID se reinician.
+        return array_values(array_diff(self::TABLAS, ['usuarios', 'personal_access_tokens']));
     }
 }
