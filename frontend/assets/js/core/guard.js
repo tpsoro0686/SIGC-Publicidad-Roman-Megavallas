@@ -6,7 +6,7 @@
  * ==========================================
  */
 
-import { isAuthenticated, clearSession, getUser, puedeEscribir } from "./auth.js";
+import { isAuthenticated, clearSession, getUser, puedeEscribir, tieneRol } from "./auth.js";
 
 const LOGIN_PATH = "../login/login.html";
 
@@ -103,6 +103,13 @@ export function requireAuth() {
         poblarHeaderUsuario();
 
         conectarLogout();
+
+        // El módulo Usuarios solo lo ve el Administrador del Sistema.
+        if (!tieneRol("Administrador Sistema")) {
+
+            document.querySelectorAll("[data-solo-sistema]").forEach((enlace) => enlace.remove());
+
+        }
 
         if (!puedeEscribir()) {
 

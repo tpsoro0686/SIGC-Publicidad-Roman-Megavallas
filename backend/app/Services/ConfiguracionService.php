@@ -32,22 +32,6 @@ class ConfiguracionService
         return $configuracion->fresh();
     }
 
-    public function actualizarDiasReserva(Usuario $usuario, int $dias): Configuracion
-    {
-        $configuracion = Configuracion::actual();
-
-        $configuracion->update(['dias_reserva' => $dias]);
-
-        Bitacora::create([
-            'usuario_id' => $usuario->id,
-            'modulo' => 'Configuración',
-            'accion' => 'Cambio de días de reserva',
-            'descripcion' => "Los días de reserva de una valla ahora son {$dias}.",
-        ]);
-
-        return $configuracion->fresh();
-    }
-
     public function actualizarLogo(Usuario $usuario, $archivo): Configuracion
     {
         $configuracion = Configuracion::actual();

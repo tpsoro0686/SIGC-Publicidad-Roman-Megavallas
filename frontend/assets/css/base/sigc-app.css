@@ -257,6 +257,7 @@ body {
 .sigc-stat-card__icon--amber { background: var(--sigc-amber-bg); color: var(--sigc-amber); }
 
 .sigc-stat-card__icon--blue { background: var(--sigc-blue-bg); color: var(--sigc-blue); }
+.sigc-stat-card__icon--alquilada { background: #C8102E; color: #fff; }
 
 .sigc-stat-card__icon--red { background: var(--sigc-red-bg); color: var(--sigc-red); }
 
@@ -360,6 +361,9 @@ body {
 .sigc-badge--reservada { background: var(--sigc-amber-bg); color: var(--sigc-amber); }
 
 .sigc-badge--alquilada { background: var(--sigc-blue-bg); color: var(--sigc-blue); }
+
+/* Valla alquilada: rojo fuerte */
+.sigc-badge--valla-alquilada { background: #C8102E; color: #fff; font-weight: 700; }
 
 .sigc-badge--mantenimiento { background: #EDEDED; color: #666; }
 

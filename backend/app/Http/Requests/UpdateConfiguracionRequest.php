@@ -31,7 +31,7 @@ class UpdateConfiguracionRequest extends FormRequest
             'dias_reserva' => ['required', 'integer', 'min:1', 'max:60'],
             'dias_aviso_lista_espera' => ['required', 'integer', 'min:1', 'max:90'],
 
-            'notificaciones_activas' => ['required', 'boolean'],
+            'notificaciones_activas' => ['sometimes', 'boolean'],
             'notificaciones_correo_remitente' => ['nullable', 'email', 'max:150'],
             'notificaciones_nombre_remitente' => ['nullable', 'string', 'max:150'],
         ];

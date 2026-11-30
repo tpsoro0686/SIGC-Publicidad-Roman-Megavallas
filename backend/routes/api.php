@@ -130,13 +130,13 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa'])->prefix('configuracion')->group(function () {
     Route::get('/', [ConfiguracionController::class, 'show']);
     Route::get('/salud', [ConfiguracionController::class, 'salud']);
-    Route::patch('/dias-reserva', [ConfiguracionController::class, 'actualizarDiasReserva']);
-});
-
-Route::middleware(['auth:sanctum', 'role:Administrador Sistema'])->prefix('configuracion')->group(function () {
+    // El Administrador de Empresa edita la configuración, menos Notificaciones (se ignoran) y modo mantenimiento.
     Route::put('/', [ConfiguracionController::class, 'update']);
     Route::post('/logo', [ConfiguracionController::class, 'actualizarLogo']);
     Route::post('/tipo-cambio/actualizar', [ConfiguracionController::class, 'actualizarTipoCambio']);
+});
+
+Route::middleware(['auth:sanctum', 'role:Administrador Sistema'])->prefix('configuracion')->group(function () {
     Route::post('/mantenimiento', [ConfiguracionController::class, 'mantenimiento']);
 });
 

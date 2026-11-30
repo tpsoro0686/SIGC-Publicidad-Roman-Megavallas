@@ -24,7 +24,7 @@ const COLOR_ESTADO = {
 
     Reservada: "#C77700",
 
-    Alquilada: "#2563EB",
+    Alquilada: "#C8102E",
 
     Mantenimiento: "#7A7E8C",
 
@@ -264,9 +264,9 @@ const ETIQUETAS_DONA = {
 
     disponibles: { label: "Disponibles", color: "#1FA971" },
 
-    reservadas: { label: "Reservadas", color: "#E31E24" },
+    reservadas: { label: "Reservadas", color: "#C77700" },
 
-    alquiladas: { label: "Contratos activos", color: "#F5820A" },
+    alquiladas: { label: "Contratos activos", color: "#C8102E" },
 
     fuera_de_servicio: { label: "Fuera de servicio", color: "#B0B3BD" }
 

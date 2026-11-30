@@ -10,7 +10,7 @@ const CLASES_ESTADO = {
 
     Reservada: "sigc-badge--reservada",
 
-    Alquilada: "sigc-badge--alquilada",
+    Alquilada: "sigc-badge--valla-alquilada",
 
     Mantenimiento: "sigc-badge--mantenimiento",
 

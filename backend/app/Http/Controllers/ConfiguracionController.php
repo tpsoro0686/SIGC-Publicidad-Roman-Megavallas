@@ -19,20 +19,16 @@ class ConfiguracionController extends Controller
 
     public function update(UpdateConfiguracionRequest $request)
     {
-        $configuracion = $this->configuracionService->actualizar($request->user(), $request->validated());
+        $datos = $request->validated();
+
+        // Solo el Administrador del Sistema cambia las Notificaciones.
+        if ($request->user()->rol?->nombre !== 'Administrador Sistema') {
+            unset($datos['notificaciones_activas'], $datos['notificaciones_correo_remitente'], $datos['notificaciones_nombre_remitente']);
+        }
+
+        $configuracion = $this->configuracionService->actualizar($request->user(), $datos);
 
         return response()->json($configuracion);
-    }
-
-    public function actualizarDiasReserva(Request $request)
-    {
-        $datos = $request->validate([
-            'dias_reserva' => ['required', 'integer', 'min:1', 'max:60'],
-        ]);
-
-        return response()->json(
-            $this->configuracionService->actualizarDiasReserva($request->user(), (int) $datos['dias_reserva'])
-        );
     }
 
     public function actualizarLogo(Request $request)

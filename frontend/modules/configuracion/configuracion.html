@@ -44,7 +44,7 @@
             <a href="../reportes/reportes.html" class="sigc-nav-link">
                 <i data-lucide="bar-chart-3"></i> Reportes
             </a>
-            <a href="../usuarios/usuarios.html" class="sigc-nav-link">
+            <a href="../usuarios/usuarios.html" class="sigc-nav-link" data-solo-sistema>
                 <i data-lucide="user-cog"></i> Usuarios
             </a>
             <a href="../configuracion/configuracion.html" class="sigc-nav-link is-active">
@@ -186,7 +186,6 @@
                             <label for="campoConfigDiasReserva" class="form-label">Días de reserva de una valla</label>
                             <input type="number" step="1" min="1" max="60" id="campoConfigDiasReserva" class="form-control">
                             <div class="form-text">Pasado este plazo, la valla reservada vuelve sola a estar Disponible.</div>
-                            <button type="button" id="btnGuardarDiasReserva" class="btn btn-sm btn-primary mt-2 d-none">Guardar días de reserva</button>
                         </div>
 
                         <div class="mb-0 mt-3">

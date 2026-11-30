@@ -240,40 +240,6 @@ async function manejarSubmitFormulario(evento) {
 
 }
 
-async function manejarGuardarDiasReserva() {
-
-    const boton = document.getElementById("btnGuardarDiasReserva");
-
-    const dias = Number(document.getElementById("campoConfigDiasReserva").value);
-
-    boton.disabled = true;
-
-    try {
-
-        configuracionState.datos = await api.actualizarDiasReserva(dias);
-
-        poblarFormulario(configuracionState.datos);
-
-        showSuccess("Días de reserva actualizados.");
-
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        showError(mensajeDeError(error));
-
-    }
-
-    finally {
-
-        boton.disabled = false;
-
-    }
-
-}
-
 async function manejarSubirLogo(evento) {
 
     const archivo = evento.target.files[0];
@@ -446,26 +412,12 @@ function aplicarPermisos() {
 
     }
 
-    document.querySelectorAll("#formConfiguracion input").forEach((campo) => {
+    // El Administrador de Empresa edita todo, menos Notificaciones y Salud del sistema.
+    ["checkConfigNotificacionesActivas", "campoConfigNotifCorreo", "campoConfigNotifNombre", "checkConfigMantenimiento"].forEach((id) => {
 
-        campo.disabled = true;
+        document.getElementById(id).disabled = true;
 
     });
-
-    // El Administrador de Empresa solo puede cambiar los días de reserva.
-    if (tieneRol("Administrador Empresa")) {
-
-        document.getElementById("campoConfigDiasReserva").disabled = false;
-
-        document.getElementById("btnGuardarDiasReserva").classList.remove("d-none");
-
-    }
-
-    document.getElementById("btnGuardarConfiguracion").classList.add("d-none");
-
-    document.getElementById("btnActualizarTipoCambio").classList.add("d-none");
-
-    document.querySelector('label[for="inputConfigLogo"]').classList.add("d-none");
 
 }
 
@@ -495,8 +447,6 @@ export function registerEvents() {
     document.getElementById("formConfiguracion").addEventListener("submit", manejarSubmitFormulario);
 
     document.getElementById("inputConfigLogo").addEventListener("change", manejarSubirLogo);
-
-    document.getElementById("btnGuardarDiasReserva").addEventListener("click", manejarGuardarDiasReserva);
 
     document.getElementById("btnActualizarTipoCambio").addEventListener("click", manejarActualizarTipoCambio);
 
