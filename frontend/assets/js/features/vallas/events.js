@@ -4,6 +4,8 @@
  * ==========================================
  */
 
+import { tomarParametroUrl } from "../../core/helpers/url.js";
+
 import vallasState from "./state.js";
 
 import * as api from "./api.js";
@@ -1300,6 +1302,16 @@ export function registerEvents() {
 
     cargarResumen();
 
-    cargarVallas();
+    cargarVallas().then(() => {
+
+        const vallaId = tomarParametroUrl("valla");
+
+        if (vallaId) {
+
+            abrirDetalle(vallaId);
+
+        }
+
+    });
 
 }

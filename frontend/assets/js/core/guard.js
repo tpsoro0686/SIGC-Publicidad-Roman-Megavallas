@@ -117,6 +117,12 @@ export function requireAuth() {
 
         }
 
+        import("../components/avisos/avisos.js").then(({ inicializarAvisos }) => {
+
+            inicializarAvisos();
+
+        });
+
         import("../components/perfil/perfil.js").then(({ inicializarPerfil }) => {
 
             inicializarPerfil();

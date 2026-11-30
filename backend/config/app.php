@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // Dirección del sistema (frontend), para los enlaces de los correos
+    'frontend_url' => env('FRONTEND_URL', 'https://sigc.romanmegavallas.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

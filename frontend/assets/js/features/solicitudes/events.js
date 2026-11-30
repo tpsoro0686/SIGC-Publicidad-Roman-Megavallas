@@ -4,6 +4,8 @@
  * ==========================================
  */
 
+import { tomarParametroUrl } from "../../core/helpers/url.js";
+
 import solicitudesState from "./state.js";
 
 import * as api from "./api.js";
@@ -478,7 +480,17 @@ export function registerEvents() {
 
     cargarResumen();
 
-    cargarSolicitudes();
+    cargarSolicitudes().then(() => {
+
+        const verId = tomarParametroUrl("ver");
+
+        if (verId) {
+
+            abrirDetalle(verId);
+
+        }
+
+    });
 
     lucide.createIcons();
 

@@ -4,6 +4,8 @@
  * ==========================================
  */
 
+import { tomarParametroUrl } from "../../core/helpers/url.js";
+
 import reservasState from "./state.js";
 
 import * as api from "./api.js";
@@ -508,6 +510,16 @@ export function registerEvents() {
 
     cargarResumen();
 
-    cargarReservas();
+    cargarReservas().then(() => {
+
+        const reservaId = tomarParametroUrl("convertir");
+
+        if (reservaId && reservasState.reservas.some((r) => r.id === reservaId && r.estado === "Activa")) {
+
+            abrirConvertir(reservaId);
+
+        }
+
+    });
 
 }

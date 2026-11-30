@@ -4,6 +4,8 @@
  * ==========================================
  */
 
+import { tomarParametroUrl } from "../../core/helpers/url.js";
+
 import contratosState from "./state.js";
 
 import * as api from "./api.js";
@@ -564,6 +566,23 @@ export function registerEvents() {
 
     cargarResumen();
 
-    cargarContratos();
+    cargarContratos().then(() => {
+
+        const renovarId = tomarParametroUrl("renovar");
+
+        const verId = tomarParametroUrl("ver");
+
+        if (renovarId) {
+
+            abrirRenovar(renovarId);
+
+        }
+        else if (verId) {
+
+            abrirDetalle(verId);
+
+        }
+
+    });
 
 }

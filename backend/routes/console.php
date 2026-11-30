@@ -14,6 +14,7 @@ Schedule::command('contratos:vencer')->everyFiveMinutes();
 Schedule::command('configuracion:actualizar-tipo-cambio')->dailyAt('06:00');
 Schedule::command('recordatorios:contratos')->dailyAt('07:00');
 Schedule::command('lista-espera:avisar')->dailyAt('07:30');
+Schedule::command('avisos:resumen-diario')->dailyAt('07:45');
 
 Schedule::call(function () {
     \App\Models\Configuracion::actual()->update(['scheduler_ultima_corrida' => now()]);
