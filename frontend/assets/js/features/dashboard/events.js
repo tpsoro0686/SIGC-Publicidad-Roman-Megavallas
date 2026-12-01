@@ -10,7 +10,9 @@ import * as api from "./api.js";
 
 import * as vallasApi from "../vallas/api.js";
 
-import { getUser } from "../../core/auth.js";
+import { getUser, tieneRol } from "../../core/auth.js";
+
+import { cargarMiDia } from "./mi-dia.js";
 
 let graficoIngresos = null;
 
@@ -539,6 +541,13 @@ async function cargarDashboard() {
         dashboardState.datos = await api.obtenerDashboard();
 
         renderDashboard(dashboardState.datos);
+
+        // "Mi día": para ejecutivos y administradores que también venden
+        if (tieneRol("Ejecutivo") || getUser()?.tambien_ejecutivo) {
+
+            cargarMiDia();
+
+        }
 
     }
 

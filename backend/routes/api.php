@@ -13,6 +13,7 @@ use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\AvisoController;
+use App\Http\Controllers\MiDiaController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\PagoPortalController;
 use App\Http\Controllers\PortalController;
@@ -104,6 +105,9 @@ Route::middleware(['auth:sanctum', 'vende'])->prefix('contratos')->group(functio
     Route::patch('/{contrato}/renovar', [ContratoController::class, 'renovar']);
     Route::delete('/{contrato}', [ContratoController::class, 'destroy']);
 });
+
+// "Mi día": lo que cada ejecutivo (o administrador que vende) tiene que atender, solo con lo suyo
+Route::middleware(['auth:sanctum', 'vende'])->get('/mi-dia', [MiDiaController::class, 'index']);
 
 // Centro de avisos (campanita): cada usuario ve solo lo suyo según su rol
 Route::middleware('auth:sanctum')->prefix('avisos')->group(function () {

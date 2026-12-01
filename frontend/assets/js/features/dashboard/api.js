@@ -5,3 +5,9 @@ export function obtenerDashboard() {
     return http.get("/dashboard");
 
 }
+
+export function obtenerMiDia() {
+
+    return http.get("/mi-dia");
+
+}
