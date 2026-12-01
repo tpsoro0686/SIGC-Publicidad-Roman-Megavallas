@@ -114,7 +114,9 @@ async function cargarClientes() {
 
             estado: clientesState.filtros.estado,
 
-            soloMios: clientesState.filtros.soloMios
+            soloMios: clientesState.filtros.soloMios,
+
+            ejecutivo: clientesState.filtros.ejecutivo
 
         });
 
@@ -407,11 +409,48 @@ function registrarFiltros() {
 
     }
 
+    const filtroEjecutivo = document.getElementById("filtroEjecutivo");
+
+    // Administradores y dueño pueden ver los clientes de cada ejecutivo
+    if (tieneRol("Administrador Sistema", "Administrador Empresa", "Dueño")) {
+
+        filtroEjecutivo.classList.remove("d-none");
+
+        api.listarEjecutivos()
+            .then((ejecutivos) => ejecutivos.forEach((e) => filtroEjecutivo.insertAdjacentHTML("beforeend", `<option value="${e.id}">${e.nombre}</option>`)))
+            .catch((error) => console.error(error));
+
+    }
+
     botonSoloMios.addEventListener("click", () => {
 
         clientesState.filtros.soloMios = !clientesState.filtros.soloMios;
 
         botonSoloMios.classList.toggle("active", clientesState.filtros.soloMios);
+
+        if (clientesState.filtros.soloMios) {
+
+            clientesState.filtros.ejecutivo = "";
+
+            filtroEjecutivo.value = "";
+
+        }
+
+        cargarClientes();
+
+    });
+
+    filtroEjecutivo.addEventListener("change", (evento) => {
+
+        clientesState.filtros.ejecutivo = evento.target.value;
+
+        if (clientesState.filtros.ejecutivo) {
+
+            clientesState.filtros.soloMios = false;
+
+            botonSoloMios.classList.remove("active");
+
+        }
 
         cargarClientes();
 

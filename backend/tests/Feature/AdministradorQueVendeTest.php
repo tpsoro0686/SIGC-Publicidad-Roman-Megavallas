@@ -141,4 +141,13 @@ class AdministradorQueVendeTest extends TestCase
         $this->getJson("/api/vallas/{$v->id}")->assertOk();
         $this->patchJson("/api/vallas/{$v->id}/estado", ['estado' => 'Inactiva'])->assertForbidden();
     }
+
+    public function test_el_dueno_ve_la_lista_de_ejecutivos_pero_no_asigna(): void
+    {
+        $a = $this->contratoDe(null, 'SJ-001');
+        Sanctum::actingAs($this->dueno);
+
+        $this->getJson('/api/contratos/ejecutivos')->assertOk();
+        $this->patchJson("/api/contratos/{$a->id}/ejecutivo", ['usuario_id' => $this->ana->id])->assertForbidden();
+    }
 }

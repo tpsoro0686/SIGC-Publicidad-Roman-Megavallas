@@ -86,9 +86,11 @@ Route::middleware(['auth:sanctum', 'vende'])->prefix('clientes')->group(function
 
 // Asignar ejecutivo a los contratos: solo los dos administradores
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa'])->prefix('contratos')->group(function () {
-    Route::get('/ejecutivos', [ContratoController::class, 'ejecutivos']);
     Route::patch('/{contrato}/ejecutivo', [ContratoController::class, 'asignarEjecutivo']);
 });
+
+// La lista de ejecutivos (para filtrar contratos y clientes) también la ve el Dueño
+Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa,Dueño'])->get('/contratos/ejecutivos', [ContratoController::class, 'ejecutivos']);
 
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa,Ejecutivo,Dueño,Contable'])->prefix('contratos')->group(function () {
     Route::get('/', [ContratoController::class, 'index']);

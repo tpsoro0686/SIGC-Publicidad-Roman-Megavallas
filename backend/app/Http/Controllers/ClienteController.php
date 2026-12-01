@@ -21,6 +21,7 @@ class ClienteController extends Controller
             $request->query('busqueda'),
             $request->query('estado'),
             $request->boolean('solo_mios') ? $request->user()->id : null,
+            $request->query('ejecutivo'),
         );
 
         return ClienteResource::collection($clientes);

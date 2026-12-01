@@ -36,7 +36,7 @@ function puedeAsignarEjecutivo() {
 
 async function cargarEjecutivosParaFiltro() {
 
-    if (!puedeAsignarEjecutivo()) {
+    if (!tieneRol("Administrador Sistema", "Administrador Empresa", "Dueño")) {
 
         document.getElementById("filtroEjecutivo").classList.add("d-none");
 

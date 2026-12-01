@@ -10,7 +10,9 @@ const clientesState = {
 
         estado: "",
 
-        soloMios: false
+        soloMios: false,
+
+        ejecutivo: ""
 
     }
 

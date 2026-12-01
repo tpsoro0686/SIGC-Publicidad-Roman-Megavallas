@@ -82,5 +82,10 @@ class ClienteContactoTest extends TestCase
         $this->getJson('/api/clientes')->assertOk()->assertJsonCount(3);
         $this->getJson('/api/clientes?solo_mios=1')->assertOk()->assertJsonCount(2)
             ->assertJsonFragment(['nombre' => 'DE ANA'])->assertJsonFragment(['nombre' => 'RESERVA ANA']);
+
+        $this->getJson("/api/clientes?ejecutivo={$beto->id}")->assertOk()->assertJsonCount(1)->assertJsonFragment(['nombre' => 'DE BETO']);
+
+        \App\Models\Contrato::where('codigo', 'C2')->update(['usuario_id' => null]);
+        $this->getJson('/api/clientes?ejecutivo=sin')->assertOk()->assertJsonCount(1)->assertJsonFragment(['nombre' => 'DE BETO']);
     }
 }

@@ -16,6 +16,12 @@ export function listar(filtros = {}) {
 
     }
 
+    if (filtros.ejecutivo) {
+
+        params.set("ejecutivo", filtros.ejecutivo);
+
+    }
+
     if (filtros.soloMios) {
 
         params.set("solo_mios", "1");
@@ -25,6 +31,12 @@ export function listar(filtros = {}) {
     const query = params.toString();
 
     return http.get(`/clientes${query ? `?${query}` : ""}`);
+
+}
+
+export function listarEjecutivos() {
+
+    return http.get("/contratos/ejecutivos");
 
 }
 
