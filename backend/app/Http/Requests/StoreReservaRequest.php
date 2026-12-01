@@ -18,6 +18,7 @@ class StoreReservaRequest extends FormRequest
             'cliente_id' => ['nullable', 'exists:clientes,id', 'required_without:cliente_nombre'],
             'cliente_nombre' => ['nullable', 'string', 'max:150', 'required_without:cliente_id'],
             'cliente_telefono' => ['nullable', 'string', 'max:30', 'required_with:cliente_nombre'],
+            'fecha_vencimiento' => ['nullable', 'date', 'after_or_equal:today'],
             'cliente_correo' => ['nullable', 'email', 'max:150', 'required_with:cliente_nombre'],
         ];
     }

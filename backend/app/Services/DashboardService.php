@@ -149,13 +149,19 @@ class DashboardService
         return $resultado;
     }
 
+    /** Ejecutivos con más contratos activos; en cada uno también lo vendido (contratos que empezaron este mes). */
     private function rankingEjecutivos(int $limite = 5): array
     {
+        $inicio = now()->startOfMonth()->toDateString();
+
+        $fin = now()->endOfMonth()->toDateString();
+
         return Contrato::query()
-            ->whereBetween('fecha_inicio', [now()->startOfMonth()->toDateString(), now()->endOfMonth()->toDateString()])
+            ->where('estado', 'Activo')
             ->whereNotNull('usuario_id')
-            ->selectRaw('usuario_id, COUNT(*) as contratos, SUM(monto_usd) as monto_vendido')
+            ->selectRaw('usuario_id, COUNT(*) as contratos, COALESCE(SUM(CASE WHEN fecha_inicio BETWEEN ? AND ? THEN monto_usd ELSE 0 END), 0) as monto_vendido, SUM(CASE WHEN fecha_inicio BETWEEN ? AND ? THEN 1 ELSE 0 END) as contratos_mes', [$inicio, $fin, $inicio, $fin])
             ->groupBy('usuario_id')
+            ->orderByDesc('contratos')
             ->orderByDesc('monto_vendido')
             ->limit($limite)
             ->get()
@@ -167,6 +173,7 @@ class DashboardService
                     'usuario_id' => $fila->usuario_id,
                     'nombre' => $usuario?->nombre ?? 'Usuario eliminado',
                     'contratos' => (int) $fila->contratos,
+                    'contratos_mes' => (int) $fila->contratos_mes,
                     'monto_vendido' => (float) $fila->monto_vendido,
                 ];
 

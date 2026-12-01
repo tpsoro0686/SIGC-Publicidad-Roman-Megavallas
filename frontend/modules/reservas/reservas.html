@@ -149,6 +149,15 @@
 
             <div id="seccionReservas">
 
+            <!-- Vallas que están Reservadas pero todavía sin cliente (vienen del control) -->
+            <div class="card mb-3 d-none" id="cardReservadasSinDatos">
+                <div class="card-body">
+                    <h6 class="mb-1">Vallas reservadas sin datos del cliente (<span id="cantReservadasSinDatos">0</span>)</h6>
+                    <p class="text-muted small mb-3">Están marcadas como Reservadas pero aún no tienen cliente. Con "Completar" les pones el cliente y hasta cuándo.</p>
+                    <div id="listaReservadasSinDatos" class="d-flex flex-column gap-2"></div>
+                </div>
+            </div>
+
             <!-- Filtros -->
             <div class="sigc-filters">
                 <div class="sigc-filters__search">
@@ -287,6 +296,12 @@
                         <div class="mb-3">
                             <label for="campoClienteCorreo" class="form-label">Correo del cliente</label>
                             <input type="email" id="campoClienteCorreo" class="form-control" maxlength="150" placeholder="Ej. cliente@correo.com" required>
+                        </div>
+
+                        <div class="mb-3 d-none" id="bloqueVencimiento">
+                            <label for="campoVencimiento" class="form-label">Reservada hasta (opcional)</label>
+                            <input type="date" id="campoVencimiento" class="form-control">
+                            <div class="form-text">Si lo dejas vacío, se usan los días normales de reserva.</div>
                         </div>
 
                         <div class="alert alert-info" id="avisoDiasReserva"></div>

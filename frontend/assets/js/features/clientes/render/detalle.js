@@ -95,13 +95,34 @@ export function renderDetalle(cliente) {
         <div class="sigc-detalle-top">
             <div>
                 <div class="sigc-detalle-codigo">${cliente.nombre}</div>
-                <div class="sigc-detalle-provincia">${cliente.cedula ?? "-"}</div>
+                <div class="sigc-detalle-provincia">${cliente.via_agencia ? `Con agencia: ${cliente.agencia_nombre ?? "-"}` : (cliente.cedula ?? "-")}</div>
             </div>
             ${badge(cliente.estado, { Activo: "sigc-badge--disponible", Inactivo: "sigc-badge--inactiva" })}
         </div>
 
+        ${cliente.via_agencia ? `
         <div class="sigc-detalle-seccion">
-            <h4>Información de contacto</h4>
+            <h4>Se maneja con agencia</h4>
+            <dl class="sigc-detalle-lista">
+                <dt>Agencia</dt>
+                <dd>${cliente.agencia_nombre ?? "No registrada"}</dd>
+                <dt>Cédula</dt>
+                <dd>${cliente.agencia_cedula ?? "No registrada"}</dd>
+                <dt>Teléfono</dt>
+                <dd>${cliente.agencia_telefono ?? "No registrado"}</dd>
+                <dt>Correo</dt>
+                <dd>${cliente.agencia_correo ?? "No registrado"}</dd>
+                <dt>Dirección</dt>
+                <dd>${cliente.agencia_direccion ?? "No registrada"}</dd>
+                <dt>Persona de contacto</dt>
+                <dd>${cliente.agencia_contacto_nombre ?? "No registrada"}</dd>
+                <dt>Teléfono directo</dt>
+                <dd>${cliente.agencia_contacto_telefono ?? "No registrado"}</dd>
+            </dl>
+        </div>` : ""}
+
+        <div class="sigc-detalle-seccion">
+            <h4>${cliente.via_agencia ? "Contacto del cliente" : "Información de contacto"}</h4>
             <dl class="sigc-detalle-lista">
                 <dt>Teléfono</dt>
                 <dd>${cliente.telefono ?? "No registrado"}</dd>

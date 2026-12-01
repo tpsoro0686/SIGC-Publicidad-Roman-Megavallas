@@ -10,6 +10,8 @@ const reservasState = {
 
     vallasDisponibles: [],
 
+    reservadasSinDatos: [],
+
     resumen: null,
 
     filtros: {

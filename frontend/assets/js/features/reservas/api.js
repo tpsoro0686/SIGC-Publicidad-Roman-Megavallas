@@ -71,3 +71,9 @@ export function listarVallasDisponibles() {
     return http.get("/vallas?estado=Disponible");
 
 }
+
+export function listarVallasReservadas() {
+
+    return http.get("/vallas?estado=Reservada");
+
+}

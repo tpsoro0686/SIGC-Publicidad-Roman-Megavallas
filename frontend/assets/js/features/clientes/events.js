@@ -226,6 +226,22 @@ async function manejarToggleEstado(id, estadoActual) {
 
 }
 
+function aplicarModoAgencia(conAgencia) {
+
+    document.getElementById("viaAgencia").checked = conAgencia;
+
+    document.getElementById("viaDirecto").checked = !conAgencia;
+
+    document.getElementById("bloqueDatosCliente").classList.toggle("d-none", conAgencia);
+
+    document.getElementById("bloqueAgencia").classList.toggle("d-none", !conAgencia);
+
+    document.getElementById("campoClienteCedulaForm").required = !conAgencia && !clienteEditandoId;
+
+    document.getElementById("agenciaNombre").required = conAgencia;
+
+}
+
 async function abrirEdicion(id) {
 
     try {
@@ -248,8 +264,16 @@ async function abrirEdicion(id) {
 
         document.getElementById("campoClienteContactoTelefono").value = cliente.contacto_telefono ?? "";
 
+        document.getElementById("agenciaNombre").value = cliente.agencia_nombre ?? "";
+        document.getElementById("agenciaCedula").value = cliente.agencia_cedula ?? "";
+        document.getElementById("agenciaTelefono").value = cliente.agencia_telefono ?? "";
+        document.getElementById("agenciaCorreo").value = cliente.agencia_correo ?? "";
+        document.getElementById("agenciaDireccion").value = cliente.agencia_direccion ?? "";
+        document.getElementById("agenciaContacto").value = cliente.agencia_contacto_nombre ?? "";
+        document.getElementById("agenciaContactoTelefono").value = cliente.agencia_contacto_telefono ?? "";
+
         // Los clientes cargados desde el control pueden no tener cédula todavía: al editar no es obligatoria
-        document.getElementById("campoClienteCedulaForm").required = false;
+        aplicarModoAgencia(!!cliente.via_agencia);
 
         document.querySelector("#modalNuevoCliente .modal-title").textContent = "Editar cliente";
 
@@ -293,7 +317,23 @@ async function manejarSubmitCliente(evento) {
 
         contacto_nombre: document.getElementById("campoClienteContacto").value.trim() || null,
 
-        contacto_telefono: document.getElementById("campoClienteContactoTelefono").value.trim() || null
+        contacto_telefono: document.getElementById("campoClienteContactoTelefono").value.trim() || null,
+
+        via_agencia: document.getElementById("viaAgencia").checked,
+
+        agencia_nombre: document.getElementById("agenciaNombre").value.trim() || null,
+
+        agencia_cedula: document.getElementById("agenciaCedula").value.trim() || null,
+
+        agencia_telefono: document.getElementById("agenciaTelefono").value.trim() || null,
+
+        agencia_correo: document.getElementById("agenciaCorreo").value.trim() || null,
+
+        agencia_direccion: document.getElementById("agenciaDireccion").value.trim() || null,
+
+        agencia_contacto_nombre: document.getElementById("agenciaContacto").value.trim() || null,
+
+        agencia_contacto_telefono: document.getElementById("agenciaContactoTelefono").value.trim() || null
 
     };
 
@@ -522,6 +562,12 @@ function registrarFormularioCliente() {
 
     });
 
+    document.querySelectorAll('input[name="viaCliente"]').forEach((radio) => {
+
+        radio.addEventListener("change", () => aplicarModoAgencia(radio.value === "agencia" && radio.checked));
+
+    });
+
     document.getElementById("formNuevoCliente").addEventListener("submit", manejarSubmitCliente);
 
     document.getElementById("modalNuevoCliente").addEventListener("hidden.bs.modal", () => {
@@ -530,7 +576,7 @@ function registrarFormularioCliente() {
 
         document.getElementById("formNuevoCliente").reset();
 
-        document.getElementById("campoClienteCedulaForm").required = true;
+        aplicarModoAgencia(false);
 
         document.getElementById("formNuevoClienteError").classList.add("d-none");
 

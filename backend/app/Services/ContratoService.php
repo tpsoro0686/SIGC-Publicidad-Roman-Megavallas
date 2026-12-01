@@ -244,6 +244,17 @@ class ContratoService
      */
     private function completarCliente(?Cliente $cliente, string $nombre, array $enviados): Cliente
     {
+        $viaAgencia = array_key_exists('via_agencia', $enviados)
+            ? filter_var($enviados['via_agencia'], FILTER_VALIDATE_BOOLEAN)
+            : (bool) ($cliente?->via_agencia ?? false);
+
+        // Cliente que se maneja por agencia: el contrato lleva los datos de la agencia, no los del cliente
+        if ($viaAgencia) {
+
+            return $this->completarAgencia($cliente, $nombre, $enviados);
+
+        }
+
         $etiquetas = [
             'cedula' => 'Falta la cédula del cliente.',
             'telefono' => 'Falta el teléfono del cliente.',
@@ -289,6 +300,67 @@ class ContratoService
 
         // Cliente nuevo cuya cédula ya existe: se reutiliza el registro, sin duplicarlo
         $cliente = $cliente ?? $conMismaCedula;
+
+        if ($cliente) {
+
+            $cliente->update($final + ['via_agencia' => false]);
+
+            return $cliente;
+
+        }
+
+        return Cliente::create(array_merge($final, [
+            'nombre' => $nombre,
+            'estado' => 'Activo',
+        ]));
+    }
+
+    /** Contrato de un cliente que va por agencia: se exigen los datos de la agencia. */
+    private function completarAgencia(?Cliente $cliente, string $nombre, array $enviados): Cliente
+    {
+        $etiquetas = [
+            'agencia_nombre' => 'Falta el nombre de la agencia.',
+            'agencia_cedula' => 'Falta la cédula de la agencia.',
+            'agencia_telefono' => 'Falta el teléfono de la agencia.',
+            'agencia_correo' => 'Falta el correo de la agencia.',
+            'agencia_direccion' => 'Falta la dirección de la agencia.',
+        ];
+
+        $final = [];
+
+        $errores = [];
+
+        foreach ($etiquetas as $campo => $mensaje) {
+
+            $valor = trim((string) ($enviados[$campo] ?? ''));
+
+            $final[$campo] = $valor !== '' ? $valor : trim((string) ($cliente?->{$campo} ?? ''));
+
+            if ($final[$campo] === '') {
+
+                $errores["cliente.{$campo}"] = [$mensaje];
+
+            }
+
+        }
+
+        if (!empty($errores)) {
+
+            throw ValidationException::withMessages($errores);
+
+        }
+
+        foreach (['agencia_contacto_nombre', 'agencia_contacto_telefono'] as $extra) {
+
+            if (!empty($enviados[$extra])) {
+
+                $final[$extra] = trim((string) $enviados[$extra]);
+
+            }
+
+        }
+
+        $final['via_agencia'] = true;
 
         if ($cliente) {
 

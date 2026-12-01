@@ -104,7 +104,7 @@ function renderRanking(ranking) {
 
     if (!ranking || ranking.length === 0) {
 
-        return `<p class="text-muted small">Sin ventas registradas este mes todavía.</p>`;
+        return `<p class="text-muted small">Todavía no hay contratos activos con ejecutivo asignado.</p>`;
 
     }
 
@@ -114,7 +114,7 @@ function renderRanking(ranking) {
             <span class="sigc-ranking-item__puesto">${indice + 1}</span>
             <div class="flex-grow-1">
                 <div>${fila.nombre}</div>
-                <div class="text-muted">${fila.contratos} contrato(s)</div>
+                <div class="text-muted">${fila.contratos} contrato(s) activo(s) · ${fila.contratos_mes ?? 0} nuevo(s) este mes</div>
             </div>
             <strong>${formatearMoneda(fila.monto_vendido)}</strong>
         </div>

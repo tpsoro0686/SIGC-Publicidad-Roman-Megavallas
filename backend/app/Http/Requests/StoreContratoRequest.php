@@ -26,6 +26,14 @@ class StoreContratoRequest extends FormRequest
             'cliente.telefono' => ['nullable', 'string', 'max:30'],
             'cliente.correo' => ['nullable', 'email', 'max:150'],
             'cliente.direccion' => ['nullable', 'string', 'max:255'],
+            'cliente.via_agencia' => ['nullable', 'boolean'],
+            'cliente.agencia_nombre' => ['nullable', 'string', 'max:150'],
+            'cliente.agencia_cedula' => ['nullable', 'string', 'max:30'],
+            'cliente.agencia_telefono' => ['nullable', 'string', 'max:30'],
+            'cliente.agencia_correo' => ['nullable', 'email', 'max:150'],
+            'cliente.agencia_direccion' => ['nullable', 'string', 'max:255'],
+            'cliente.agencia_contacto_nombre' => ['nullable', 'string', 'max:150'],
+            'cliente.agencia_contacto_telefono' => ['nullable', 'string', 'max:30'],
         ];
     }
 

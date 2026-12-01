@@ -132,6 +132,8 @@ async function cargarReservas() {
 
         renderizarListado();
 
+        cargarReservadasSinDatos();
+
     }
 
     catch (error) {
@@ -162,6 +164,67 @@ async function cargarResumen() {
 
 }
 
+async function cargarReservadasSinDatos() {
+
+    const tarjeta = document.getElementById("cardReservadasSinDatos");
+
+    try {
+
+        const respuesta = await api.listarVallasReservadas();
+
+        const vallas = respuesta.data ?? respuesta;
+
+        const todasLasReservas = await api.listar({ estado: "Activa" });
+
+        const conReservaActiva = new Set((todasLasReservas.data ?? todasLasReservas).map((r) => r.valla.id));
+
+        reservasState.reservadasSinDatos = vallas.filter((v) => !conReservaActiva.has(v.id));
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        reservasState.reservadasSinDatos = [];
+
+    }
+
+    const lista = reservasState.reservadasSinDatos;
+
+    document.getElementById("cantReservadasSinDatos").textContent = lista.length;
+
+    tarjeta.classList.toggle("d-none", lista.length === 0);
+
+    document.getElementById("listaReservadasSinDatos").innerHTML = lista.map((valla) => `
+
+        <div class="d-flex align-items-center justify-content-between border rounded px-3 py-2">
+            <div><strong>${valla.codigo}</strong> <span class="text-muted">— ${valla.referencia ?? ""}</span></div>
+            <button type="button" class="btn btn-sm sigc-btn-primary" data-completar-valla="${valla.id}">Completar</button>
+        </div>
+
+    `).join("");
+
+    document.querySelectorAll("[data-completar-valla]").forEach((boton) => {
+
+        boton.addEventListener("click", () => abrirCompletarReserva(Number(boton.dataset.completarValla)));
+
+    });
+
+}
+
+let vallaPorCompletar = null;
+
+async function abrirCompletarReserva(vallaId) {
+
+    vallaPorCompletar = vallaId;
+
+    const modal = new bootstrap.Modal(document.getElementById("modalNuevaReserva"));
+
+    modal.show();
+
+}
+
 async function cargarVallasDisponibles() {
 
     try {
@@ -169,6 +232,19 @@ async function cargarVallasDisponibles() {
         const respuesta = await api.listarVallasDisponibles();
 
         reservasState.vallasDisponibles = respuesta.data ?? respuesta;
+
+        // Si se está completando una valla reservada, también aparece en la lista y queda elegida
+        if (vallaPorCompletar) {
+
+            const extra = (reservasState.reservadasSinDatos ?? []).find((v) => v.id === vallaPorCompletar);
+
+            if (extra) {
+
+                reservasState.vallasDisponibles = [extra, ...reservasState.vallasDisponibles];
+
+            }
+
+        }
 
         const select = document.getElementById("campoValla");
 
@@ -178,6 +254,12 @@ async function cargarVallasDisponibles() {
                 <option value="${valla.id}">${valla.codigo} — ${valla.referencia}</option>
 
             `).join("");
+
+        if (vallaPorCompletar) {
+
+            select.value = String(vallaPorCompletar);
+
+        }
 
     }
 
@@ -211,6 +293,14 @@ async function manejarSubmitNuevaReserva(evento) {
 
     };
 
+    const vence = document.getElementById("campoVencimiento").value;
+
+    if (vallaPorCompletar && vence) {
+
+        datos.fecha_vencimiento = vence;
+
+    }
+
     try {
 
         const reservaCreada = await api.crear(datos);
@@ -220,6 +310,8 @@ async function manejarSubmitNuevaReserva(evento) {
         mostrarMensajeExito(`Valla ${reservaCreada.valla.codigo} reservada hasta el ${reservaCreada.fecha_vencimiento.split("-").reverse().join("/")}`);
 
         document.getElementById("formNuevaReserva").reset();
+
+        vallaPorCompletar = null;
 
         await cargarReservas();
 
@@ -441,6 +533,8 @@ function registrarFormularioNuevaReserva() {
 
     document.getElementById("btnNuevaReserva").addEventListener("click", () => {
 
+        vallaPorCompletar = null;
+
         const modal = new bootstrap.Modal(document.getElementById("modalNuevaReserva"));
 
         modal.show();
@@ -449,7 +543,15 @@ function registrarFormularioNuevaReserva() {
 
     document.getElementById("formNuevaReserva").addEventListener("submit", manejarSubmitNuevaReserva);
 
+    document.getElementById("modalNuevaReserva").addEventListener("hidden.bs.modal", () => {
+
+        vallaPorCompletar = null;
+
+    });
+
     document.getElementById("modalNuevaReserva").addEventListener("show.bs.modal", async () => {
+
+        document.getElementById("bloqueVencimiento").classList.toggle("d-none", !vallaPorCompletar);
 
         cargarVallasDisponibles();
 

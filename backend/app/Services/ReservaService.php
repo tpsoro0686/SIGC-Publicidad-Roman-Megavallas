@@ -25,7 +25,11 @@ class ReservaService
     {
         $valla = Valla::findOrFail($datos['valla_id']);
 
-        if ($valla->estado !== 'Disponible') {
+        // Una valla "Reservada" que no tiene ninguna reserva activa (viene del control) se puede completar con los datos del cliente
+        $reservadaSinDatos = $valla->estado === 'Reservada'
+            && ! Reserva::where('valla_id', $valla->id)->where('estado', 'Activa')->exists();
+
+        if ($valla->estado !== 'Disponible' && ! $reservadaSinDatos) {
 
             throw ValidationException::withMessages([
                 'valla_id' => ['Esta valla no está disponible para reservar.'],
