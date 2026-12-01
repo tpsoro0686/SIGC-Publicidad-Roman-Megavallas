@@ -289,3 +289,71 @@
 }
 
 [data-theme="dark"] .sigc-dona-centro strong { color: #E7E8EC; }
+
+/* ===== Mi día ===== */
+.sigc-midia { margin-bottom: 24px; }
+
+.sigc-midia__head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+
+.sigc-midia__barra { width: 4px; height: 22px; border-radius: 4px; background: var(--sigc-red); }
+
+.sigc-midia__titulo { font-size: 1.15rem; font-weight: 700; margin: 0; }
+
+.sigc-midia__fecha { color: var(--sigc-text-muted); font-size: .85rem; }
+
+.sigc-midia__chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+
+.sigc-midia-chip {
+    background: #fff;
+    border: 1px solid var(--sigc-border);
+    border-radius: var(--sigc-radius);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sigc-midia-chip__icon {
+    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.sigc-midia-chip__icon svg { width: 16px; height: 16px; }
+
+.sigc-midia-chip__label { font-size: .72rem; color: var(--sigc-text-muted); line-height: 1.1; }
+
+.sigc-midia-chip__valor { font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+
+.sigc-midia-chip.is-alerta { border-color: var(--sigc-red); box-shadow: inset 3px 0 0 var(--sigc-red); }
+
+.sigc-midia-panel { background: #fff; border: 1px solid var(--sigc-border); border-radius: var(--sigc-radius); padding: 16px 18px; height: 100%; }
+
+.sigc-midia-panel__titulo { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: .95rem; font-weight: 700; }
+
+.sigc-midia-panel__titulo .sigc-midia-chip__icon { width: 28px; height: 28px; }
+
+.sigc-midia-panel__cant { margin-left: auto; font-size: .78rem; font-weight: 700; padding: 2px 9px; border-radius: 20px; background: var(--sigc-bg, #f4f5f7); color: var(--sigc-text-muted); }
+
+.sigc-midia-panel__cant.is-alerta { background: var(--sigc-red-bg); color: var(--sigc-red); }
+
+.sigc-midia-lista { max-height: 260px; overflow-y: auto; }
+
+.sigc-midia-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 8px; margin: 0 -8px; border-radius: 8px; border-bottom: 1px solid var(--sigc-border); }
+
+.sigc-midia-fila:last-child { border-bottom: 0; }
+
+.sigc-midia-fila:hover { background: rgba(0, 0, 0, .025); }
+
+.sigc-midia-fila__sub { font-size: .8rem; color: var(--sigc-text-muted); margin-top: 2px; }
+
+.sigc-pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
+
+.sigc-pill--rojo { background: var(--sigc-red-bg); color: var(--sigc-red); }
+
+.sigc-pill--ambar { background: var(--sigc-amber-bg); color: var(--sigc-amber); }
+
+.sigc-pill--gris { background: #eceef2; color: var(--sigc-text-muted); }
+
+.sigc-midia-ok { display: flex; align-items: center; gap: 8px; color: var(--sigc-green); font-size: .88rem; padding: 14px 0; }
+
+.sigc-midia-ok svg { width: 18px; height: 18px; }

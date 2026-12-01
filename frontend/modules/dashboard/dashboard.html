@@ -90,17 +90,21 @@
                 <h2 id="sigcDashboardSaludo">Dashboard</h2>
             </div>
 
+            <!-- Tarjetas resumen principales -->
+            <div class="sigc-stats" id="sigcStats"></div>
+
             <!-- Mi día (solo ejecutivos y administradores que venden) -->
-            <section class="mb-4 d-none" id="seccionMiDia">
-                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <h3 class="h5 mb-0 me-2">Mi día</h3>
-                    <div id="miDiaResumen" class="d-flex flex-wrap gap-2"></div>
+            <section class="sigc-midia d-none" id="seccionMiDia">
+                <div class="sigc-midia__head">
+                    <span class="sigc-midia__barra"></span>
+                    <h3 class="sigc-midia__titulo">Mi día</h3>
+                    <span class="sigc-midia__fecha" id="miDiaFecha"></span>
                 </div>
+                <div class="sigc-midia__chips" id="miDiaResumen"></div>
                 <div class="row g-3" id="miDiaTarjetas"></div>
             </section>
 
-            <!-- Tarjetas resumen principales -->
-            <div class="sigc-stats" id="sigcStats"></div>
+
 
             <!-- Fila única: Mapa+Dona/Ingresos a la izquierda, Vencer+Actividad a la derecha -->
             <div class="row g-3 mb-3 align-items-start">
