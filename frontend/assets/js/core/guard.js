@@ -111,10 +111,20 @@ export function requireAuth() {
 
         }
 
+        if (tieneRol("Administrador Sistema")) {
+
+            document.querySelectorAll("[data-solo-sistema]").forEach((enlace) => enlace.classList.add("sigc-permitido"));
+
+        }
+
         // Configuración solo la ven los administradores.
         if (!tieneRol("Administrador Sistema", "Administrador Empresa")) {
 
             document.querySelectorAll("[data-solo-admins]").forEach((enlace) => enlace.remove());
+
+        } else {
+
+            document.querySelectorAll("[data-solo-admins]").forEach((enlace) => enlace.classList.add("sigc-permitido"));
 
         }
 

@@ -224,3 +224,10 @@ select{
 .sigc-sin-edicion-vallas [data-toggle-estado] {
     display: none !important;
 }
+
+/* Usuarios y Configuración: ocultos por defecto; guard.js los quita si no hay permiso
+   y les pone .sigc-permitido si el rol sí puede verlos (evita que se vean un instante). */
+[data-solo-sistema]:not(.sigc-permitido),
+[data-solo-admins]:not(.sigc-permitido) {
+    display: none !important;
+}
