@@ -18,6 +18,7 @@ class ContratoResource extends JsonResource
             'plazo_meses' => $this->plazo_meses,
             'fecha_inicio' => $this->fecha_inicio?->format('Y-m-d'),
             'fecha_fin' => $this->fecha_fin?->format('Y-m-d'),
+            'contrato_cliente' => $this->contratoCliente ? ['id' => $this->contratoCliente->id, 'codigo' => $this->contratoCliente->codigo] : null,
             'puede_eliminarse' => $this->puedeEliminarse(),
             'valla' => [
                 'id' => $this->valla->id,

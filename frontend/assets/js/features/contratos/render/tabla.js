@@ -1,33 +1,69 @@
 import { badgeEstado } from "./badges.js";
 
-export function renderTabla(contratos) {
+import { agruparPorCliente, textoEjecutivos, dinero } from "./grupos.js";
+
+export function renderTabla(contratos, expandidos = new Set(), expandirTodo = false) {
 
     const tbody = document.getElementById("tablaContratosBody");
 
-    tbody.innerHTML = contratos.map((contrato) => `
+    tbody.innerHTML = agruparPorCliente(contratos).map((grupo) => {
 
-        <tr data-id="${contrato.id}">
+        const abierto = expandirTodo || expandidos.has(grupo.clienteId);
 
-            <td><strong>${contrato.codigo}</strong></td>
+        const encabezado = `
 
-            <td>${contrato.valla.codigo}</td>
+            <tr class="sigc-grupo" data-cliente="${grupo.clienteId}" style="cursor:pointer">
 
-            <td>${contrato.cliente.nombre}</td>
+                <td><strong>${grupo.codigo}</strong></td>
 
-            <td>$${Number(contrato.monto_usd).toLocaleString("en-US", { minimumFractionDigits: 2 })}</td>
+                <td>${grupo.lineas.length} ${grupo.lineas.length === 1 ? "valla" : "vallas"}</td>
 
-            <td>${contrato.fecha_fin || "Indefinido"}</td>
+                <td><strong>${grupo.nombre}</strong></td>
 
-            <td>${contrato.usuario ? contrato.usuario.nombre : '<span class="text-muted">Sin asignar</span>'}</td>
+                <td>${dinero(grupo.monto)}</td>
 
-            <td>${badgeEstado(contrato.estado)}</td>
+                <td>${grupo.vence}</td>
 
-            <td class="text-end">
-                <i data-lucide="chevron-right" class="text-muted"></i>
-            </td>
+                <td>${textoEjecutivos(grupo)}</td>
 
-        </tr>
+                <td>${badgeEstado(grupo.estado)}</td>
 
-    `).join("");
+                <td class="text-end">
+                    <i data-lucide="${abierto ? "chevron-down" : "chevron-right"}" class="text-muted"></i>
+                </td>
+
+            </tr>
+
+        `;
+
+        const lineas = grupo.lineas.map((contrato) => `
+
+            <tr class="sigc-linea ${abierto ? "" : "d-none"}" data-id="${contrato.id}" data-grupo="${grupo.clienteId}">
+
+                <td class="ps-4 text-muted">${contrato.codigo}</td>
+
+                <td>${contrato.valla.codigo}</td>
+
+                <td class="text-muted">${contrato.valla.referencia ?? ""}</td>
+
+                <td>${dinero(contrato.monto_usd)}</td>
+
+                <td>${contrato.fecha_fin || "Indefinido"}</td>
+
+                <td>${contrato.usuario ? contrato.usuario.nombre : '<span class="text-muted">Sin asignar</span>'}</td>
+
+                <td>${badgeEstado(contrato.estado)}</td>
+
+                <td class="text-end">
+                    <i data-lucide="chevron-right" class="text-muted"></i>
+                </td>
+
+            </tr>
+
+        `).join("");
+
+        return encabezado + lineas;
+
+    }).join("");
 
 }

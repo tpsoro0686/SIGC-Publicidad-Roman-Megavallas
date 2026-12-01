@@ -99,8 +99,17 @@
                         <i data-lucide="file-check-2"></i>
                     </div>
                     <div>
-                        <div class="sigc-stat-card__label">Activos</div>
+                        <div class="sigc-stat-card__label">Contratos activos (clientes)</div>
                         <div class="sigc-stat-card__value" data-stat="activos">&mdash;</div>
+                    </div>
+                </div>
+                <div class="sigc-stat-card">
+                    <div class="sigc-stat-card__icon sigc-stat-card__icon--blue">
+                        <i data-lucide="monitor"></i>
+                    </div>
+                    <div>
+                        <div class="sigc-stat-card__label">Vallas con contrato</div>
+                        <div class="sigc-stat-card__value" data-stat="vallas_activas">&mdash;</div>
                     </div>
                 </div>
                 <div class="sigc-stat-card">
@@ -153,6 +162,8 @@
                 </select>
             </div>
 
+            <div class="text-muted small mb-2" id="totalContratos"></div>
+
             <!-- Layout: listado + detalle -->
             <div class="sigc-vallas-layout" id="sigcContratosLayout">
 
@@ -162,8 +173,8 @@
                         <table class="table sigc-table">
                             <thead>
                                 <tr>
-                                    <th>Código</th>
-                                    <th>Valla</th>
+                                    <th>Contrato</th>
+                                    <th>Vallas</th>
                                     <th>Cliente</th>
                                     <th>Monto</th>
                                     <th>Vence</th>

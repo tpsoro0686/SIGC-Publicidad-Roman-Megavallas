@@ -228,11 +228,16 @@ class ContratoService
             ->when($usuarioActual->rol->nombre === 'Ejecutivo', fn ($query) => $query->where('usuario_id', $usuarioActual->id));
 
         return [
-            'activos' => (clone $base)->where('estado', 'Activo')->count(),
-            'finalizados' => (clone $base)->where('estado', 'Finalizado')->count(),
+            // Se cuentan clientes (un contrato por cliente); las vallas van aparte
+            'activos' => (clone $base)->where('estado', 'Activo')->distinct()->count('cliente_id'),
+            'finalizados' => (clone $base)->where('estado', 'Finalizado')
+                ->whereNotIn('cliente_id', (clone $base)->where('estado', 'Activo')->select('cliente_id'))
+                ->distinct()->count('cliente_id'),
+            'total' => (clone $base)->distinct()->count('cliente_id'),
+            'vallas_activas' => (clone $base)->where('estado', 'Activo')->count(),
             'por_vencer' => (clone $base)->where('estado', 'Activo')
                 ->whereBetween('fecha_fin', [now()->toDateString(), now()->addDays(Configuracion::actual()->dias_aviso_vencimiento)->toDateString()])
-                ->count(),
+                ->distinct()->count('cliente_id'),
             'monto_activo' => (float) (clone $base)->where('estado', 'Activo')->sum('monto_usd'),
         ];
     }

@@ -4,6 +4,8 @@ const contratosState = {
 
     resumen: null,
 
+    expandidos: new Set(),
+
     filtros: {
 
         busqueda: "",

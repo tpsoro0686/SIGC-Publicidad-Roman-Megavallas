@@ -206,9 +206,16 @@ function renderizarListado() {
 
     const contratosFiltrados = aplicarFiltroLocal(contratosState.contratos);
 
-    renderTabla(contratosFiltrados);
+    const buscando = contratosState.filtros.busqueda.trim() !== "";
+
+    renderTabla(contratosFiltrados, contratosState.expandidos, buscando);
 
     renderTarjetas(contratosFiltrados);
+
+    // Total visible: contratos (uno por cliente) y vallas
+    const clientes = new Set(contratosFiltrados.map((c) => c.cliente.id)).size;
+
+    document.getElementById("totalContratos").textContent = `${clientes} ${clientes === 1 ? "contrato" : "contratos"} (uno por cliente) · ${contratosFiltrados.length} ${contratosFiltrados.length === 1 ? "valla" : "vallas"}`;
 
     document.getElementById("sigcEmptyState").classList.toggle("d-none", contratosFiltrados.length > 0);
 
@@ -452,11 +459,34 @@ function registrarClicksListado() {
 
     function manejarClick(evento) {
 
-        const fila = evento.target.closest("tr[data-id]") || evento.target.closest(".sigc-valla-card[data-id]");
+        const linea = evento.target.closest("tr[data-id]") || evento.target.closest(".sigc-linea[data-id]");
 
-        if (fila) {
+        if (linea) {
 
-            abrirDetalle(Number(fila.dataset.id));
+            abrirDetalle(Number(linea.dataset.id));
+
+            return;
+
+        }
+
+        // Clic en el cliente: se abren o se cierran sus vallas
+        const grupo = evento.target.closest("tr.sigc-grupo");
+
+        if (grupo) {
+
+            const id = Number(grupo.dataset.cliente);
+
+            if (contratosState.expandidos.has(id)) {
+
+                contratosState.expandidos.delete(id);
+
+            } else {
+
+                contratosState.expandidos.add(id);
+
+            }
+
+            renderizarListado();
 
         }
 

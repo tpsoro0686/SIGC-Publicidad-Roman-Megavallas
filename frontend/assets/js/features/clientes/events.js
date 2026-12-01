@@ -78,6 +78,8 @@ function renderizarListado() {
 
     renderTarjetas(clientesFiltrados);
 
+    document.getElementById("totalClientes").textContent = `${clientesFiltrados.length} ${clientesFiltrados.length === 1 ? "cliente" : "clientes"} en la lista`;
+
     document.getElementById("sigcEmptyState").classList.toggle("d-none", clientesFiltrados.length > 0);
 
     lucide.createIcons();

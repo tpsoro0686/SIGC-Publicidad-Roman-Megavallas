@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Contrato extends Model
 {
     protected $fillable = [
-        'reserva_id', 'valla_id', 'cliente_id', 'usuario_id',
+        'reserva_id', 'valla_id', 'cliente_id', 'contrato_cliente_id', 'usuario_id',
         'codigo', 'monto_usd', 'plazo_meses', 'fecha_inicio', 'fecha_fin', 'estado', 'indefinido',
     ];
 
@@ -18,6 +18,25 @@ class Contrato extends Model
         'monto_usd' => 'decimal:2',
         'indefinido' => 'boolean',
     ];
+
+    protected static function booted(): void
+    {
+        // Todo contrato nuevo (valla) cuelga del contrato único de su cliente
+        static::creating(function (Contrato $contrato) {
+
+            if (! $contrato->contrato_cliente_id && $contrato->cliente_id) {
+
+                $contrato->contrato_cliente_id = ContratoCliente::paraCliente($contrato->cliente_id)->id;
+
+            }
+
+        });
+    }
+
+    public function contratoCliente(): BelongsTo
+    {
+        return $this->belongsTo(ContratoCliente::class);
+    }
 
     public function reserva(): BelongsTo
     {

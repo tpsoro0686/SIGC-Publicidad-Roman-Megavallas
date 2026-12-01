@@ -114,7 +114,7 @@ function renderRanking(ranking) {
             <span class="sigc-ranking-item__puesto">${indice + 1}</span>
             <div class="flex-grow-1">
                 <div>${fila.nombre}</div>
-                <div class="text-muted">${fila.contratos} contrato(s) activo(s) · ${fila.contratos_mes ?? 0} nuevo(s) este mes</div>
+                <div class="text-muted">${fila.contratos} cliente(s) con contrato · ${fila.vallas ?? 0} valla(s) · ${fila.contratos_mes ?? 0} nueva(s) este mes</div>
             </div>
             <strong>${formatearMoneda(fila.monto_vendido)}</strong>
         </div>

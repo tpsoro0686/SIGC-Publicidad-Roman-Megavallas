@@ -96,11 +96,14 @@ class DashboardService
             ->when($usuarioId, fn ($query) => $query->where('usuario_id', $usuarioId));
 
         return [
-            'activos' => (clone $base)->where('estado', 'Activo')->count(),
-            'finalizados' => (clone $base)->where('estado', 'Finalizado')->count(),
+            'activos' => (clone $base)->where('estado', 'Activo')->distinct()->count('cliente_id'),
+            'vallas_activas' => (clone $base)->where('estado', 'Activo')->count(),
+            'finalizados' => (clone $base)->where('estado', 'Finalizado')
+                ->whereNotIn('cliente_id', (clone $base)->where('estado', 'Activo')->select('cliente_id'))
+                ->distinct()->count('cliente_id'),
             'por_vencer' => (clone $base)->where('estado', 'Activo')
                 ->whereBetween('fecha_fin', [now()->toDateString(), now()->addDays(Configuracion::actual()->dias_aviso_vencimiento)->toDateString()])
-                ->count(),
+                ->distinct()->count('cliente_id'),
         ];
     }
 
@@ -149,7 +152,7 @@ class DashboardService
         return $resultado;
     }
 
-    /** Ejecutivos con más contratos activos; en cada uno también lo vendido (contratos que empezaron este mes). */
+    /** Ejecutivos con más clientes (contratos) activos; en cada uno también lo vendido (contratos que empezaron este mes). */
     private function rankingEjecutivos(int $limite = 5): array
     {
         $inicio = now()->startOfMonth()->toDateString();
@@ -159,7 +162,7 @@ class DashboardService
         return Contrato::query()
             ->where('estado', 'Activo')
             ->whereNotNull('usuario_id')
-            ->selectRaw('usuario_id, COUNT(*) as contratos, COALESCE(SUM(CASE WHEN fecha_inicio BETWEEN ? AND ? THEN monto_usd ELSE 0 END), 0) as monto_vendido, SUM(CASE WHEN fecha_inicio BETWEEN ? AND ? THEN 1 ELSE 0 END) as contratos_mes', [$inicio, $fin, $inicio, $fin])
+            ->selectRaw('usuario_id, COUNT(DISTINCT cliente_id) as contratos, COUNT(*) as vallas, COALESCE(SUM(CASE WHEN fecha_inicio BETWEEN ? AND ? THEN monto_usd ELSE 0 END), 0) as monto_vendido, SUM(CASE WHEN fecha_inicio BETWEEN ? AND ? THEN 1 ELSE 0 END) as contratos_mes', [$inicio, $fin, $inicio, $fin])
             ->groupBy('usuario_id')
             ->orderByDesc('contratos')
             ->orderByDesc('monto_vendido')
@@ -173,6 +176,7 @@ class DashboardService
                     'usuario_id' => $fila->usuario_id,
                     'nombre' => $usuario?->nombre ?? 'Usuario eliminado',
                     'contratos' => (int) $fila->contratos,
+                    'vallas' => (int) $fila->vallas,
                     'contratos_mes' => (int) $fila->contratos_mes,
                     'monto_vendido' => (float) $fila->monto_vendido,
                 ];

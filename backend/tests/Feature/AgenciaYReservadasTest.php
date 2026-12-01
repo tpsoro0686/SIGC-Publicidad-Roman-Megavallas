@@ -68,7 +68,7 @@ class AgenciaYReservadasTest extends TestCase
         $this->assertTrue($cliente->datosCompletos());
     }
 
-    public function test_ranking_cuenta_contratos_activos_por_ejecutivo(): void
+    public function test_ranking_cuenta_clientes_y_vallas_por_ejecutivo(): void
     {
         $ana = $this->usuario();
         $cliente = Cliente::create(['nombre' => 'C', 'estado' => 'Activo']);
@@ -79,7 +79,8 @@ class AgenciaYReservadasTest extends TestCase
         Sanctum::actingAs($admin);
 
         $this->getJson('/api/dashboard')->assertOk()
-            ->assertJsonPath('ranking_ejecutivos.0.contratos', 2)
+            ->assertJsonPath('ranking_ejecutivos.0.contratos', 1)
+            ->assertJsonPath('ranking_ejecutivos.0.vallas', 2)
             ->assertJsonPath('ranking_ejecutivos.0.contratos_mes', 0);
     }
 
@@ -99,5 +100,44 @@ class AgenciaYReservadasTest extends TestCase
         // Ya con reserva activa no se puede reservar otra vez
         $this->postJson('/api/reservas', ['valla_id' => $valla->id, 'cliente_nombre' => 'OTRO', 'cliente_telefono' => '8888', 'cliente_correo' => 'o@o.cr'])
             ->assertUnprocessable();
+    }
+
+    public function test_un_contrato_por_cliente_con_varias_vallas(): void
+    {
+        $ana = $this->usuario();
+        $a = Cliente::create(['nombre' => 'BNCR', 'estado' => 'Activo']);
+        $b = Cliente::create(['nombre' => 'USJ', 'estado' => 'Activo']);
+        $mk = fn ($codigo, $cliente, $n) => Contrato::create(['valla_id' => $this->valla($codigo, 'Alquilada')->id, 'cliente_id' => $cliente->id, 'usuario_id' => $ana->id, 'codigo' => $n, 'monto_usd' => 0, 'plazo_meses' => 12, 'fecha_inicio' => '2026-01-01', 'fecha_fin' => '2027-01-01', 'estado' => 'Activo']);
+
+        $c1 = $mk('SJ-001', $a, 'K1');
+        $c2 = $mk('SJ-002', $a, 'K2');
+        $c3 = $mk('SJ-003', $b, 'K3');
+
+        $this->assertSame($c1->contrato_cliente_id, $c2->contrato_cliente_id);
+        $this->assertNotSame($c1->contrato_cliente_id, $c3->contrato_cliente_id);
+        $this->assertMatchesRegularExpression('/^CC-\d{4}$/', $c1->contratoCliente->codigo);
+
+        Sanctum::actingAs($this->usuario('Administrador Sistema', 'adm@x.cr'));
+
+        $this->getJson('/api/contratos/resumen')->assertOk()
+            ->assertJsonPath('activos', 2)
+            ->assertJsonPath('total', 2)
+            ->assertJsonPath('vallas_activas', 3);
+        $this->getJson('/api/contratos')->assertOk()->assertJsonFragment(['codigo' => $c3->contratoCliente->codigo]);
+    }
+
+    public function test_unir_clientes_junta_tambien_su_contrato(): void
+    {
+        $ana = $this->usuario();
+        $g = Cliente::create(['nombre' => 'GIGANTE', 'estado' => 'Activo']);
+        $r = Cliente::create(['nombre' => 'REPUESTOS GIGANTE', 'estado' => 'Activo']);
+        foreach ([['SJ-001', $g], ['SJ-002', $r]] as $i => [$c, $cli]) {
+            Contrato::create(['valla_id' => $this->valla($c, 'Alquilada')->id, 'cliente_id' => $cli->id, 'usuario_id' => $ana->id, 'codigo' => "U{$i}", 'monto_usd' => 0, 'plazo_meses' => 12, 'fecha_inicio' => '2026-01-01', 'fecha_fin' => '2027-01-01', 'estado' => 'Activo']);
+        }
+
+        $this->artisan('clientes:unir', ['sobrante' => 'GIGANTE', 'principal' => 'REPUESTOS GIGANTE'])->assertSuccessful();
+
+        $this->assertSame(1, \App\Models\ContratoCliente::count());
+        $this->assertSame(2, \App\Models\ContratoCliente::first()->lineas()->count());
     }
 }

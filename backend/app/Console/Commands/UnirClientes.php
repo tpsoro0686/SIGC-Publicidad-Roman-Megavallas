@@ -45,6 +45,13 @@ class UnirClientes extends Command
         }
 
         DB::transaction(function () use ($tablas, $sobrante, $principal) {
+            // El contrato único del cliente repetido se junta con el del principal
+            $grupoPrincipal = \App\Models\ContratoCliente::paraCliente($principal->id);
+
+            DB::table('contratos')->where('cliente_id', $sobrante->id)->update(['contrato_cliente_id' => $grupoPrincipal->id]);
+
+            \App\Models\ContratoCliente::where('cliente_id', $sobrante->id)->delete();
+
             foreach ($tablas as $tabla) {
                 DB::table($tabla)->where('cliente_id', $sobrante->id)->update(['cliente_id' => $principal->id]);
             }
