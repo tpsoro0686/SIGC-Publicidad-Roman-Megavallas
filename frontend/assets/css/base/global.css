@@ -217,6 +217,12 @@ select{
     display: none !important;
 }
 
+/* Editar y archivar vallas: solo Administrador del Sistema */
+.sigc-solo-sistema-vallas [data-editar],
+.sigc-solo-sistema-vallas [data-archivar] {
+    display: none !important;
+}
+
 /* Administradores/dueños que venden: ven las vallas pero no las editan */
 .sigc-sin-edicion-vallas #btnNuevaValla,
 .sigc-sin-edicion-vallas [data-editar],

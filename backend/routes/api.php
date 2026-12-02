@@ -47,6 +47,10 @@ Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Emp
 
 Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Ejecutivo'])->prefix('vallas')->group(function () {
     Route::post('/', [VallaController::class, 'store']);
+});
+
+// Editar y archivar vallas: solo el Administrador del Sistema
+Route::middleware(['auth:sanctum', 'role:Administrador Sistema'])->prefix('vallas')->group(function () {
     Route::put('/{valla}', [VallaController::class, 'update']);
     Route::patch('/{valla}/estado', [VallaController::class, 'cambiarEstado']);
 });

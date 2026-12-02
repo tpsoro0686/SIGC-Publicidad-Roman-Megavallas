@@ -1292,6 +1292,13 @@ export function registerEvents() {
 
     }
 
+    // Editar y archivar vallas: solo el Administrador del Sistema.
+    if (!tieneRol("Administrador Sistema")) {
+
+        document.body.classList.add("sigc-solo-sistema-vallas");
+
+    }
+
     if (!tieneRol("Administrador Sistema", "Administrador Empresa", "Ejecutivo", "Dueño")) {
 
         document.getElementById("sigcContent").innerHTML = `

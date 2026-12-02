@@ -90,6 +90,15 @@
 
             <div class="sigc-page-heading">
                 <h2>Vallas &ndash; Listado</h2>
+
+                <div class="sigc-tipo-precio ms-md-auto me-md-3">
+                    <label for="selectTipoPrecio"><i data-lucide="tag"></i> Precios para:</label>
+                    <select id="selectTipoPrecio" class="form-select form-select-sm">
+                        <option value="interna">Venta interna</option>
+                        <option value="externa">Agencia externa (+25%)</option>
+                        <option value="afiliada">Agencia afiliada (+30%)</option>
+                    </select>
+                </div>
                 <button type="button" class="btn sigc-btn-primary" id="btnNuevaValla">
                     <i data-lucide="plus"></i> Nueva valla
                 </button>
@@ -171,12 +180,6 @@
                     <option value="Alquilada">Alquilada</option>
                     <option value="Mantenimiento">Mantenimiento</option>
                     <option value="Inactiva">Inactiva</option>
-                </select>
-
-                <select id="selectTipoPrecio" class="form-select sigc-select" title="Tipo de precio que se muestra">
-                    <option value="interna">Precios: Venta interna</option>
-                    <option value="externa">Precios: Agencia externa (+25%)</option>
-                    <option value="afiliada">Precios: Agencia afiliada (+30%)</option>
                 </select>
 
                 <button type="button" class="btn sigc-btn-outline" id="btnLimpiarFiltros">
