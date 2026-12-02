@@ -14,6 +14,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\AvisoController;
 use App\Http\Controllers\MiDiaController;
+use App\Http\Controllers\PortafolioController;
 use App\Http\Controllers\ConfiguracionController;
 use App\Http\Controllers\PagoPortalController;
 use App\Http\Controllers\PortalController;
@@ -104,6 +105,11 @@ Route::middleware(['auth:sanctum', 'vende'])->prefix('contratos')->group(functio
     Route::patch('/{contrato}/finalizar', [ContratoController::class, 'finalizar']);
     Route::patch('/{contrato}/renovar', [ContratoController::class, 'renovar']);
     Route::delete('/{contrato}', [ContratoController::class, 'destroy']);
+});
+
+// Portafolio en PDF (todos menos el Contable)
+Route::middleware(['auth:sanctum', 'role:Administrador Sistema,Administrador Empresa,Ejecutivo,Dueño'])->prefix('portafolio')->group(function () {
+    Route::post('/pdf', [PortafolioController::class, 'pdf']);
 });
 
 // "Mi día": lo que cada ejecutivo (o administrador que vende) tiene que atender, solo con lo suyo

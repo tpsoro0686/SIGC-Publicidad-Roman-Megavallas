@@ -117,6 +117,17 @@ export function requireAuth() {
 
         }
 
+        // Portafolio: lo ven todos menos el Contable.
+        if (tieneRol("Contable")) {
+
+            document.querySelectorAll("[data-no-contable]").forEach((enlace) => enlace.remove());
+
+        } else {
+
+            document.querySelectorAll("[data-no-contable]").forEach((enlace) => enlace.classList.add("sigc-permitido"));
+
+        }
+
         // Configuración solo la ven los administradores.
         if (!tieneRol("Administrador Sistema", "Administrador Empresa")) {
 
