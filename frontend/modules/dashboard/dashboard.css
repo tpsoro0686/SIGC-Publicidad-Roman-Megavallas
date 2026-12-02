@@ -336,7 +336,7 @@
 
 .sigc-midia-panel__cant.is-alerta { background: var(--sigc-red-bg); color: var(--sigc-red); }
 
-.sigc-midia-lista { max-height: 260px; overflow-y: auto; }
+.sigc-midia-lista { max-height: 260px; overflow-y: auto; overflow-x: hidden; padding-right: 10px; }
 
 .sigc-midia-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 8px; margin: 0 -8px; border-radius: 8px; border-bottom: 1px solid var(--sigc-border); }
 
@@ -344,7 +344,22 @@
 
 .sigc-midia-fila:hover { background: rgba(0, 0, 0, .025); }
 
-.sigc-midia-fila__sub { font-size: .8rem; color: var(--sigc-text-muted); margin-top: 2px; }
+.sigc-midia-fila { font-size: .86rem; }
+
+.sigc-midia-fila strong { font-weight: 600; }
+
+.sigc-midia-fila__sub { font-size: .76rem; color: var(--sigc-text-muted); margin-top: 3px; line-height: 1.45; }
+
+.sigc-midia-fila .sigc-pill { font-size: .68rem; font-weight: 500; padding: 1px 8px; margin-left: 4px; }
+
+/* Botones pequeños y suaves de las filas de "Mi día" */
+.sigc-midia-btn { flex-shrink: 0; margin-left: 8px; font-size: .74rem; font-weight: 500; line-height: 1.4; padding: 3px 11px; border-radius: 7px; border: 1px solid var(--sigc-border); background: #fff; color: var(--sigc-text-muted); text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
+
+.sigc-midia-btn:hover { background: #f4f5f7; color: var(--sigc-text, #1f2430); }
+
+.sigc-midia-btn--rojo { border-color: var(--sigc-red); color: var(--sigc-red); }
+
+.sigc-midia-btn--rojo:hover { background: var(--sigc-red-bg); color: var(--sigc-red); }
 
 .sigc-pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
 

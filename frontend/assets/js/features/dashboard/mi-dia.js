@@ -92,7 +92,7 @@ function renderRenovar(lista) {
                         ${c.vallas.map((v) => `<a class="text-decoration-none" href="../contratos/contratos.html?ver=${v.contrato_id}">${t(v.valla)}</a> (${cuando(v.dias).texto})`).join(" · ")}
                     </div>
                 </div>
-                <a class="btn btn-sm sigc-btn-primary flex-shrink-0" href="../contratos/contratos.html?renovar=${urgente.contrato_id}">Renovar</a>
+                <a class="sigc-midia-btn sigc-midia-btn--rojo" href="../contratos/contratos.html?renovar=${urgente.contrato_id}">Renovar</a>
             </div>`;
 
     }).join("");
@@ -109,7 +109,7 @@ function renderReservas(lista) {
                 <strong>${t(r.valla)}</strong> · ${t(r.cliente)}
                 <div class="sigc-midia-fila__sub">${badge(r.dias)}</div>
             </div>
-            <a class="btn btn-sm btn-outline-secondary flex-shrink-0" href="../reservas/reservas.html?convertir=${r.id}">Convertir</a>
+            <a class="sigc-midia-btn" href="../reservas/reservas.html?convertir=${r.id}">Convertir</a>
         </div>`).join("");
 
 }
@@ -121,7 +121,7 @@ function renderEspera(lista) {
     return lista.map((e) => `
         <div class="sigc-midia-fila">
             <div><strong>${t(e.valla)}</strong> se liberó y quedó reservada para ${t(e.cliente)}</div>
-            <a class="btn btn-sm btn-outline-secondary flex-shrink-0" href="../reservas/reservas.html?convertir=${e.reserva_id}">Convertir</a>
+            <a class="sigc-midia-btn" href="../reservas/reservas.html?convertir=${e.reserva_id}">Convertir</a>
         </div>`).join("");
 
 }
@@ -136,7 +136,7 @@ function renderSolicitudes(lista) {
                 <strong>${t(s.nombre)}</strong> <span class="text-muted small">${t(s.codigo)}</span>
                 ${s.dias_sin_atender >= 1 ? `<div class="sigc-midia-fila__sub" style="color:var(--sigc-red)">Lleva ${s.dias_sin_atender} ${s.dias_sin_atender === 1 ? "día" : "días"} sin atender</div>` : ""}
             </div>
-            <a class="btn btn-sm btn-outline-secondary flex-shrink-0" href="../solicitudes/solicitudes.html?ver=${s.id}">Ver</a>
+            <a class="sigc-midia-btn" href="../solicitudes/solicitudes.html?ver=${s.id}">Ver</a>
         </div>`).join("");
 
 }

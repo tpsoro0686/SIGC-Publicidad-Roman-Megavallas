@@ -1,0 +1,77 @@
+diff --git a/frontend/assets/js/features/dashboard/mi-dia.js b/frontend/assets/js/features/dashboard/mi-dia.js
+index cc27327..f387e1c 100644
+--- a/frontend/assets/js/features/dashboard/mi-dia.js
++++ b/frontend/assets/js/features/dashboard/mi-dia.js
+@@ -92,7 +92,7 @@ function renderRenovar(lista) {
+                         ${c.vallas.map((v) => `<a class="text-decoration-none" href="../contratos/contratos.html?ver=${v.contrato_id}">${t(v.valla)}</a> (${cuando(v.dias).texto})`).join(" · ")}
+                     </div>
+                 </div>
+-                <a class="btn btn-sm sigc-btn-primary flex-shrink-0" href="../contratos/contratos.html?renovar=${urgente.contrato_id}">Renovar</a>
++                <a class="sigc-midia-btn sigc-midia-btn--rojo" href="../contratos/contratos.html?renovar=${urgente.contrato_id}">Renovar</a>
+             </div>`;
+ 
+     }).join("");
+@@ -109,7 +109,7 @@ function renderReservas(lista) {
+                 <strong>${t(r.valla)}</strong> · ${t(r.cliente)}
+                 <div class="sigc-midia-fila__sub">${badge(r.dias)}</div>
+             </div>
+-            <a class="btn btn-sm btn-outline-secondary flex-shrink-0" href="../reservas/reservas.html?convertir=${r.id}">Convertir</a>
++            <a class="sigc-midia-btn" href="../reservas/reservas.html?convertir=${r.id}">Convertir</a>
+         </div>`).join("");
+ 
+ }
+@@ -121,7 +121,7 @@ function renderEspera(lista) {
+     return lista.map((e) => `
+         <div class="sigc-midia-fila">
+             <div><strong>${t(e.valla)}</strong> se liberó y quedó reservada para ${t(e.cliente)}</div>
+-            <a class="btn btn-sm btn-outline-secondary flex-shrink-0" href="../reservas/reservas.html?convertir=${e.reserva_id}">Convertir</a>
++            <a class="sigc-midia-btn" href="../reservas/reservas.html?convertir=${e.reserva_id}">Convertir</a>
+         </div>`).join("");
+ 
+ }
+@@ -136,7 +136,7 @@ function renderSolicitudes(lista) {
+                 <strong>${t(s.nombre)}</strong> <span class="text-muted small">${t(s.codigo)}</span>
+                 ${s.dias_sin_atender >= 1 ? `<div class="sigc-midia-fila__sub" style="color:var(--sigc-red)">Lleva ${s.dias_sin_atender} ${s.dias_sin_atender === 1 ? "día" : "días"} sin atender</div>` : ""}
+             </div>
+-            <a class="btn btn-sm btn-outline-secondary flex-shrink-0" href="../solicitudes/solicitudes.html?ver=${s.id}">Ver</a>
++            <a class="sigc-midia-btn" href="../solicitudes/solicitudes.html?ver=${s.id}">Ver</a>
+         </div>`).join("");
+ 
+ }
+diff --git a/frontend/modules/dashboard/dashboard.css b/frontend/modules/dashboard/dashboard.css
+index 07c0c09..d786c40 100644
+--- a/frontend/modules/dashboard/dashboard.css
++++ b/frontend/modules/dashboard/dashboard.css
+@@ -336,7 +336,7 @@
+ 
+ .sigc-midia-panel__cant.is-alerta { background: var(--sigc-red-bg); color: var(--sigc-red); }
+ 
+-.sigc-midia-lista { max-height: 260px; overflow-y: auto; }
++.sigc-midia-lista { max-height: 260px; overflow-y: auto; overflow-x: hidden; padding-right: 10px; }
+ 
+ .sigc-midia-fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 8px; margin: 0 -8px; border-radius: 8px; border-bottom: 1px solid var(--sigc-border); }
+ 
+@@ -344,7 +344,22 @@
+ 
+ .sigc-midia-fila:hover { background: rgba(0, 0, 0, .025); }
+ 
+-.sigc-midia-fila__sub { font-size: .8rem; color: var(--sigc-text-muted); margin-top: 2px; }
++.sigc-midia-fila { font-size: .86rem; }
++
++.sigc-midia-fila strong { font-weight: 600; }
++
++.sigc-midia-fila__sub { font-size: .76rem; color: var(--sigc-text-muted); margin-top: 3px; line-height: 1.45; }
++
++.sigc-midia-fila .sigc-pill { font-size: .68rem; font-weight: 500; padding: 1px 8px; margin-left: 4px; }
++
++/* Botones pequeños y suaves de las filas de "Mi día" */
++.sigc-midia-btn { flex-shrink: 0; margin-left: 8px; font-size: .74rem; font-weight: 500; line-height: 1.4; padding: 3px 11px; border-radius: 7px; border: 1px solid var(--sigc-border); background: #fff; color: var(--sigc-text-muted); text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
++
++.sigc-midia-btn:hover { background: #f4f5f7; color: var(--sigc-text, #1f2430); }
++
++.sigc-midia-btn--rojo { border-color: var(--sigc-red); color: var(--sigc-red); }
++
++.sigc-midia-btn--rojo:hover { background: var(--sigc-red-bg); color: var(--sigc-red); }
+ 
+ .sigc-pill { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 9px; border-radius: 20px; }
+ 
