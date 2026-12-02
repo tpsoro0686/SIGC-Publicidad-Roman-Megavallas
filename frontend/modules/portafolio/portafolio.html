@@ -86,37 +86,44 @@
             </div>
         </header>
 
-        <main class="sigc-content" id="sigcContent">
+        <main class="sigc-content sigc-portafolio" id="sigcContent">
 
             <div class="sigc-page-heading">
                 <h2>Portafolio de vallas</h2>
+                <span class="sigc-pf-sub">Arma el PDF con las vallas que quieras, en la versión que necesites.</span>
             </div>
 
             <div class="row g-3">
 
                 <div class="col-xl-8">
-                    <div class="card card-body">
+                    <div class="sigc-pf-card">
 
-                        <h5 class="mb-3">1. ¿Qué vallas quieres incluir?</h5>
+                        <div class="sigc-pf-head">
+                            <span class="sigc-pf-num">1</span>
+                            <div>
+                                <h5>Elige las vallas</h5>
+                                <p>Si no marcas ninguna, se incluyen todas las que se ven.</p>
+                            </div>
+                        </div>
 
-                        <div class="d-flex flex-wrap gap-3 mb-3">
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Disponible" id="estDisponible" checked><label class="form-check-label" for="estDisponible">Disponibles</label></div>
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Reservada" id="estReservada"><label class="form-check-label" for="estReservada">Reservadas</label></div>
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Alquilada" id="estAlquilada"><label class="form-check-label" for="estAlquilada">Alquiladas</label></div>
-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Mantenimiento" id="estMantenimiento"><label class="form-check-label" for="estMantenimiento">En mantenimiento</label></div>
+                        <div class="sigc-pf-chips">
+                            <label class="sigc-pf-chip"><input type="checkbox" value="Disponible" id="estDisponible" checked><span>Disponibles</span></label>
+                            <label class="sigc-pf-chip"><input type="checkbox" value="Reservada" id="estReservada"><span>Reservadas</span></label>
+                            <label class="sigc-pf-chip"><input type="checkbox" value="Alquilada" id="estAlquilada"><span>Alquiladas</span></label>
+                            <label class="sigc-pf-chip"><input type="checkbox" value="Mantenimiento" id="estMantenimiento"><span>En mantenimiento</span></label>
                         </div>
 
                         <div class="row g-2 mb-3">
-                            <div class="col-md-6"><input type="search" id="filtroBusqueda" class="form-control" placeholder="Buscar por código o lugar..."></div>
-                            <div class="col-md-6"><select id="filtroProvincia" class="form-select"><option value="">Todas las provincias</option></select></div>
+                            <div class="col-md-7"><input type="search" id="filtroBusqueda" class="form-control" placeholder="Buscar por código o lugar..."></div>
+                            <div class="col-md-5"><select id="filtroProvincia" class="form-select"><option value="">Todas las provincias</option></select></div>
                         </div>
 
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                        <div class="sigc-pf-barra">
                             <div class="d-flex gap-2">
-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnMarcarTodas">Marcar todas las que se ven</button>
-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnDesmarcar">Quitar todas</button>
+                                <button type="button" class="sigc-pf-link" id="btnMarcarTodas">Marcar todas las que se ven</button>
+                                <button type="button" class="sigc-pf-link sigc-pf-link--gris" id="btnDesmarcar">Quitar todas</button>
                             </div>
-                            <span class="text-muted small" id="textoSeleccion"></span>
+                            <span class="sigc-pf-contador" id="textoSeleccion"></span>
                         </div>
 
                         <div class="sigc-portafolio-lista" id="listaVallasPortafolio"></div>
@@ -125,35 +132,40 @@
                 </div>
 
                 <div class="col-xl-4">
-                    <div class="card card-body">
+                    <div class="sigc-pf-card">
 
-                        <h5 class="mb-3">2. Opciones</h5>
+                        <div class="sigc-pf-head">
+                            <span class="sigc-pf-num">2</span>
+                            <div>
+                                <h5>Opciones del PDF</h5>
+                                <p>Todos los precios llevan + IVA.</p>
+                            </div>
+                        </div>
 
-                        <div class="mb-3">
-                            <label class="form-label d-block">Versión</label>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="version" id="verInterna" value="interna" checked><label class="form-check-label" for="verInterna">Venta interna <span class="text-muted">(precio del sistema)</span></label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="version" id="verExterna" value="externa"><label class="form-check-label" for="verExterna">Agencia externa <span class="text-muted">(+25%)</span></label></div>
-                            <div class="form-check"><input class="form-check-input" type="radio" name="version" id="verAfiliada" value="afiliada"><label class="form-check-label" for="verAfiliada">Agencia afiliada <span class="text-muted">(+30%)</span></label></div>
-                            <div class="form-text">El porcentaje se suma solo a la renta mensual. Todos los precios llevan + IVA.</div>
+                        <div class="sigc-pf-label">Versión</div>
+                        <div class="sigc-pf-versiones">
+                            <label class="sigc-pf-version"><input type="radio" name="version" id="verInterna" value="interna" checked><span class="sigc-pf-version__txt"><b>Venta interna</b><small>Precio del sistema</small></span><em>0%</em></label>
+                            <label class="sigc-pf-version"><input type="radio" name="version" id="verExterna" value="externa"><span class="sigc-pf-version__txt"><b>Agencia externa</b><small>Suma a la renta mensual</small></span><em>+25%</em></label>
+                            <label class="sigc-pf-version"><input type="radio" name="version" id="verAfiliada" value="afiliada"><span class="sigc-pf-version__txt"><b>Agencia afiliada</b><small>Con convenio</small></span><em>+30%</em></label>
                         </div>
 
                         <div class="mb-3">
-                            <label for="campoPara" class="form-label">Preparado para (opcional)</label>
+                            <label for="campoPara" class="sigc-pf-label">Preparado para <span>(opcional)</span></label>
                             <input type="text" id="campoPara" class="form-control" maxlength="120" placeholder="Nombre de la agencia o cliente">
                         </div>
 
                         <div class="mb-3">
-                            <label for="campoTitulo" class="form-label">Título de la portada</label>
+                            <label for="campoTitulo" class="sigc-pf-label">Título de la portada</label>
                             <input type="text" id="campoTitulo" class="form-control" maxlength="120" value="Portafolio de vallas">
                         </div>
 
                         <div class="mb-3">
-                            <label for="campoSubtitulo" class="form-label">Texto debajo del título</label>
+                            <label for="campoSubtitulo" class="sigc-pf-label">Texto debajo del título</label>
                             <input type="text" id="campoSubtitulo" class="form-control" maxlength="120">
                         </div>
 
                         <div class="mb-3">
-                            <label for="campoOrden" class="form-label">Orden</label>
+                            <label for="campoOrden" class="sigc-pf-label">Orden</label>
                             <select id="campoOrden" class="form-select">
                                 <option value="codigo">Por código</option>
                                 <option value="provincia">Por provincia</option>
@@ -161,7 +173,7 @@
                             </select>
                         </div>
 
-                        <div class="mb-3">
+                        <div class="sigc-pf-switches">
                             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="opPrecios" checked><label class="form-check-label" for="opPrecios">Mostrar precios</label></div>
                             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="opDisponibilidad" checked><label class="form-check-label" for="opDisponibilidad">Mostrar disponibilidad</label></div>
                             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="opCoordenadas" checked><label class="form-check-label" for="opCoordenadas">Mostrar coordenadas</label></div>
@@ -169,10 +181,10 @@
 
                         <div class="alert alert-danger py-2 small d-none" id="errorPortafolio"></div>
 
-                        <button type="button" class="btn sigc-btn-primary w-100" id="btnGenerarPortafolio">
+                        <button type="button" class="btn sigc-btn-primary sigc-pf-generar" id="btnGenerarPortafolio">
                             <i data-lucide="file-down"></i> Generar PDF
                         </button>
-                        <div class="form-text text-center mt-2" id="textoGenerando"></div>
+                        <div class="sigc-pf-nota" id="textoGenerando"></div>
 
                     </div>
                 </div>

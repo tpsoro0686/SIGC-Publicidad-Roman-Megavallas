@@ -1,5 +1,7 @@
 import * as api from "./api.js";
 
+import { badgeEstado } from "../vallas/render/badges.js";
+
 const el = (id) => document.getElementById(id);
 
 const estado = {
@@ -63,10 +65,11 @@ function pintarLista() {
     el("listaVallasPortafolio").innerHTML = visibles.length
 
         ? visibles.map((v) => `
-            <label class="sigc-portafolio-fila">
-                <input type="checkbox" class="form-check-input mt-0" data-valla="${v.id}" ${estado.seleccionadas.has(v.id) ? "checked" : ""}>
-                <span class="flex-grow-1"><strong>${escapar(v.codigo)}</strong> <small>${escapar(v.referencia)}</small></span>
-                <span class="badge text-bg-light">${escapar(v.estado)}</span>
+            <label class="sigc-portafolio-fila ${estado.seleccionadas.has(v.id) ? "is-marcada" : ""}">
+                <input type="checkbox" data-valla="${v.id}" ${estado.seleccionadas.has(v.id) ? "checked" : ""}>
+                <span class="sigc-pf-cod">${escapar(v.codigo)}</span>
+                <span class="sigc-pf-ref" title="${escapar(v.referencia)}">${escapar(v.referencia)}</span>
+                ${badgeEstado(v.estado)}
             </label>`).join("")
 
         : `<div class="p-3 text-muted text-center">No hay vallas con esos filtros.</div>`;
@@ -83,7 +86,9 @@ function actualizarTexto() {
 
         ? `${n} valla${n === 1 ? "" : "s"} elegida${n === 1 ? "" : "s"}`
 
-        : "Si no eliges ninguna, se incluyen todas las que se ven";
+        : `${vallasVisibles().length} a la vista`;
+
+    el("textoSeleccion").classList.toggle("is-activo", n > 0);
 
 }
 
@@ -210,6 +215,8 @@ export async function registerEvents() {
         if (!id) return;
 
         e.target.checked ? estado.seleccionadas.add(id) : estado.seleccionadas.delete(id);
+
+        e.target.closest(".sigc-portafolio-fila").classList.toggle("is-marcada", e.target.checked);
 
         actualizarTexto();
 

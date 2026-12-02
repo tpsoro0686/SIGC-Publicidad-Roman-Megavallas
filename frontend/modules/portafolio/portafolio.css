@@ -1,9 +1,93 @@
-.sigc-portafolio-lista { max-height: 460px; overflow-y: auto; border: 1px solid rgba(0, 0, 0, .12); border-radius: 10px; }
+.sigc-portafolio .sigc-page-heading { align-items: baseline; gap: 14px; justify-content: flex-start; }
 
-.sigc-portafolio-fila { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid rgba(0, 0, 0, .08); cursor: pointer; margin: 0; }
+.sigc-pf-sub { color: var(--sigc-text-muted); font-size: .85rem; }
+
+.sigc-pf-card { background: #fff; border: 1px solid var(--sigc-border); border-radius: var(--sigc-radius); padding: 18px 20px; box-shadow: inset 0 3px 0 var(--sigc-red); height: 100%; }
+
+.sigc-pf-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+
+.sigc-pf-head h5 { margin: 0; font-size: 1rem; font-weight: 700; }
+
+.sigc-pf-head p { margin: 0; font-size: .78rem; color: var(--sigc-text-muted); }
+
+.sigc-pf-num { width: 30px; height: 30px; border-radius: 50%; background: var(--sigc-red); color: #fff; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+.sigc-pf-label { display: block; font-size: .78rem; font-weight: 600; color: #3b3f4a; margin-bottom: 6px; }
+
+.sigc-pf-label span { font-weight: 400; color: var(--sigc-text-muted); }
+
+.sigc-portafolio .form-control, .sigc-portafolio .form-select { font-size: .88rem; padding: 7px 12px; border-radius: 9px; }
+
+.sigc-portafolio .form-control:focus, .sigc-portafolio .form-select:focus { border-color: var(--sigc-red); box-shadow: 0 0 0 3px rgba(215, 25, 32, .12); }
+
+/* Estados como botones tipo etiqueta */
+.sigc-pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+
+.sigc-pf-chip { margin: 0; cursor: pointer; }
+
+.sigc-pf-chip input { display: none; }
+
+.sigc-pf-chip span { display: inline-block; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--sigc-border); font-size: .8rem; color: #4b5060; background: #fff; transition: all .15s; }
+
+.sigc-pf-chip input:checked + span { background: var(--sigc-red); border-color: var(--sigc-red); color: #fff; font-weight: 600; }
+
+.sigc-pf-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+
+.sigc-pf-link { background: none; border: 0; padding: 0; font-size: .8rem; font-weight: 600; color: var(--sigc-red); cursor: pointer; }
+
+.sigc-pf-link--gris { color: var(--sigc-text-muted); font-weight: 500; }
+
+.sigc-pf-link:hover { text-decoration: underline; }
+
+.sigc-pf-contador { font-size: .78rem; color: var(--sigc-text-muted); }
+
+.sigc-pf-contador.is-activo { color: var(--sigc-red); font-weight: 700; }
+
+/* Lista de vallas */
+.sigc-portafolio-lista { max-height: 470px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--sigc-border); border-radius: 10px; }
+
+.sigc-portafolio-fila { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--sigc-border); cursor: pointer; margin: 0; }
 
 .sigc-portafolio-fila:last-child { border-bottom: 0; }
 
-.sigc-portafolio-fila:hover { background: rgba(0, 0, 0, .03); }
+.sigc-portafolio-fila:hover { background: rgba(0, 0, 0, .025); }
 
-.sigc-portafolio-fila small { color: #6b7280; display: block; }
+.sigc-portafolio-fila.is-marcada { background: var(--sigc-red-bg); }
+
+.sigc-portafolio-fila input { accent-color: var(--sigc-red); width: 16px; height: 16px; flex-shrink: 0; margin: 0; cursor: pointer; }
+
+.sigc-pf-cod { font-weight: 700; font-size: .84rem; color: var(--sigc-red); min-width: 62px; }
+
+.sigc-pf-ref { flex: 1; min-width: 0; font-size: .8rem; color: #4b5060; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Versiones como tarjetas */
+.sigc-pf-versiones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+.sigc-pf-version { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; border: 1px solid var(--sigc-border); border-radius: 10px; cursor: pointer; transition: all .15s; }
+
+.sigc-pf-version input { accent-color: var(--sigc-red); width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
+
+.sigc-pf-version__txt { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
+
+.sigc-pf-version__txt b { font-size: .84rem; font-weight: 600; }
+
+.sigc-pf-version__txt small { font-size: .72rem; color: var(--sigc-text-muted); }
+
+.sigc-pf-version em { font-style: normal; font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 20px; background: #eceef2; color: var(--sigc-text-muted); }
+
+.sigc-pf-version:has(input:checked) { border-color: var(--sigc-red); background: var(--sigc-red-bg); }
+
+.sigc-pf-version:has(input:checked) em { background: var(--sigc-red); color: #fff; }
+
+/* Interruptores */
+.sigc-pf-switches { margin-bottom: 16px; }
+
+.sigc-pf-switches .form-check-label { font-size: .84rem; }
+
+.sigc-portafolio .form-check-input:checked { background-color: var(--sigc-red); border-color: var(--sigc-red); }
+
+.sigc-portafolio .form-check-input:focus { box-shadow: 0 0 0 3px rgba(215, 25, 32, .15); border-color: var(--sigc-red); }
+
+.sigc-pf-generar { width: 100%; padding: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+.sigc-pf-nota { text-align: center; font-size: .76rem; color: var(--sigc-text-muted); margin-top: 8px; min-height: 1em; }

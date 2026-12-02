@@ -1,0 +1,288 @@
+diff --git a/frontend/assets/js/features/portafolio/events.js b/frontend/assets/js/features/portafolio/events.js
+index 8c438f6..ccd449e 100644
+--- a/frontend/assets/js/features/portafolio/events.js
++++ b/frontend/assets/js/features/portafolio/events.js
+@@ -1,5 +1,7 @@
+ import * as api from "./api.js";
+ 
++import { badgeEstado } from "../vallas/render/badges.js";
++
+ const el = (id) => document.getElementById(id);
+ 
+ const estado = {
+@@ -63,10 +65,11 @@ function pintarLista() {
+     el("listaVallasPortafolio").innerHTML = visibles.length
+ 
+         ? visibles.map((v) => `
+-            <label class="sigc-portafolio-fila">
+-                <input type="checkbox" class="form-check-input mt-0" data-valla="${v.id}" ${estado.seleccionadas.has(v.id) ? "checked" : ""}>
+-                <span class="flex-grow-1"><strong>${escapar(v.codigo)}</strong> <small>${escapar(v.referencia)}</small></span>
+-                <span class="badge text-bg-light">${escapar(v.estado)}</span>
++            <label class="sigc-portafolio-fila ${estado.seleccionadas.has(v.id) ? "is-marcada" : ""}">
++                <input type="checkbox" data-valla="${v.id}" ${estado.seleccionadas.has(v.id) ? "checked" : ""}>
++                <span class="sigc-pf-cod">${escapar(v.codigo)}</span>
++                <span class="sigc-pf-ref" title="${escapar(v.referencia)}">${escapar(v.referencia)}</span>
++                ${badgeEstado(v.estado)}
+             </label>`).join("")
+ 
+         : `<div class="p-3 text-muted text-center">No hay vallas con esos filtros.</div>`;
+@@ -83,7 +86,9 @@ function actualizarTexto() {
+ 
+         ? `${n} valla${n === 1 ? "" : "s"} elegida${n === 1 ? "" : "s"}`
+ 
+-        : "Si no eliges ninguna, se incluyen todas las que se ven";
++        : `${vallasVisibles().length} a la vista`;
++
++    el("textoSeleccion").classList.toggle("is-activo", n > 0);
+ 
+ }
+ 
+@@ -211,6 +216,8 @@ export async function registerEvents() {
+ 
+         e.target.checked ? estado.seleccionadas.add(id) : estado.seleccionadas.delete(id);
+ 
++        e.target.closest(".sigc-portafolio-fila").classList.toggle("is-marcada", e.target.checked);
++
+         actualizarTexto();
+ 
+     });
+diff --git a/frontend/modules/portafolio/portafolio.css b/frontend/modules/portafolio/portafolio.css
+index 1c57750..5e72587 100644
+--- a/frontend/modules/portafolio/portafolio.css
++++ b/frontend/modules/portafolio/portafolio.css
+@@ -1,9 +1,93 @@
+-.sigc-portafolio-lista { max-height: 460px; overflow-y: auto; border: 1px solid rgba(0, 0, 0, .12); border-radius: 10px; }
++.sigc-portafolio .sigc-page-heading { align-items: baseline; gap: 14px; justify-content: flex-start; }
+ 
+-.sigc-portafolio-fila { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid rgba(0, 0, 0, .08); cursor: pointer; margin: 0; }
++.sigc-pf-sub { color: var(--sigc-text-muted); font-size: .85rem; }
++
++.sigc-pf-card { background: #fff; border: 1px solid var(--sigc-border); border-radius: var(--sigc-radius); padding: 18px 20px; box-shadow: inset 0 3px 0 var(--sigc-red); height: 100%; }
++
++.sigc-pf-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
++
++.sigc-pf-head h5 { margin: 0; font-size: 1rem; font-weight: 700; }
++
++.sigc-pf-head p { margin: 0; font-size: .78rem; color: var(--sigc-text-muted); }
++
++.sigc-pf-num { width: 30px; height: 30px; border-radius: 50%; background: var(--sigc-red); color: #fff; font-weight: 700; font-size: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
++
++.sigc-pf-label { display: block; font-size: .78rem; font-weight: 600; color: #3b3f4a; margin-bottom: 6px; }
++
++.sigc-pf-label span { font-weight: 400; color: var(--sigc-text-muted); }
++
++.sigc-portafolio .form-control, .sigc-portafolio .form-select { font-size: .88rem; padding: 7px 12px; border-radius: 9px; }
++
++.sigc-portafolio .form-control:focus, .sigc-portafolio .form-select:focus { border-color: var(--sigc-red); box-shadow: 0 0 0 3px rgba(215, 25, 32, .12); }
++
++/* Estados como botones tipo etiqueta */
++.sigc-pf-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
++
++.sigc-pf-chip { margin: 0; cursor: pointer; }
++
++.sigc-pf-chip input { display: none; }
++
++.sigc-pf-chip span { display: inline-block; padding: 5px 14px; border-radius: 20px; border: 1px solid var(--sigc-border); font-size: .8rem; color: #4b5060; background: #fff; transition: all .15s; }
++
++.sigc-pf-chip input:checked + span { background: var(--sigc-red); border-color: var(--sigc-red); color: #fff; font-weight: 600; }
++
++.sigc-pf-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
++
++.sigc-pf-link { background: none; border: 0; padding: 0; font-size: .8rem; font-weight: 600; color: var(--sigc-red); cursor: pointer; }
++
++.sigc-pf-link--gris { color: var(--sigc-text-muted); font-weight: 500; }
++
++.sigc-pf-link:hover { text-decoration: underline; }
++
++.sigc-pf-contador { font-size: .78rem; color: var(--sigc-text-muted); }
++
++.sigc-pf-contador.is-activo { color: var(--sigc-red); font-weight: 700; }
++
++/* Lista de vallas */
++.sigc-portafolio-lista { max-height: 470px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--sigc-border); border-radius: 10px; }
++
++.sigc-portafolio-fila { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 1px solid var(--sigc-border); cursor: pointer; margin: 0; }
+ 
+ .sigc-portafolio-fila:last-child { border-bottom: 0; }
+ 
+-.sigc-portafolio-fila:hover { background: rgba(0, 0, 0, .03); }
++.sigc-portafolio-fila:hover { background: rgba(0, 0, 0, .025); }
++
++.sigc-portafolio-fila.is-marcada { background: var(--sigc-red-bg); }
++
++.sigc-portafolio-fila input { accent-color: var(--sigc-red); width: 16px; height: 16px; flex-shrink: 0; margin: 0; cursor: pointer; }
++
++.sigc-pf-cod { font-weight: 700; font-size: .84rem; color: var(--sigc-red); min-width: 62px; }
++
++.sigc-pf-ref { flex: 1; min-width: 0; font-size: .8rem; color: #4b5060; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
++
++/* Versiones como tarjetas */
++.sigc-pf-versiones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
++
++.sigc-pf-version { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; border: 1px solid var(--sigc-border); border-radius: 10px; cursor: pointer; transition: all .15s; }
++
++.sigc-pf-version input { accent-color: var(--sigc-red); width: 16px; height: 16px; margin: 0; flex-shrink: 0; }
++
++.sigc-pf-version__txt { flex: 1; display: flex; flex-direction: column; line-height: 1.25; }
++
++.sigc-pf-version__txt b { font-size: .84rem; font-weight: 600; }
++
++.sigc-pf-version__txt small { font-size: .72rem; color: var(--sigc-text-muted); }
++
++.sigc-pf-version em { font-style: normal; font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 20px; background: #eceef2; color: var(--sigc-text-muted); }
++
++.sigc-pf-version:has(input:checked) { border-color: var(--sigc-red); background: var(--sigc-red-bg); }
++
++.sigc-pf-version:has(input:checked) em { background: var(--sigc-red); color: #fff; }
++
++/* Interruptores */
++.sigc-pf-switches { margin-bottom: 16px; }
++
++.sigc-pf-switches .form-check-label { font-size: .84rem; }
++
++.sigc-portafolio .form-check-input:checked { background-color: var(--sigc-red); border-color: var(--sigc-red); }
++
++.sigc-portafolio .form-check-input:focus { box-shadow: 0 0 0 3px rgba(215, 25, 32, .15); border-color: var(--sigc-red); }
++
++.sigc-pf-generar { width: 100%; padding: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+ 
+-.sigc-portafolio-fila small { color: #6b7280; display: block; }
++.sigc-pf-nota { text-align: center; font-size: .76rem; color: var(--sigc-text-muted); margin-top: 8px; min-height: 1em; }
+diff --git a/frontend/modules/portafolio/portafolio.html b/frontend/modules/portafolio/portafolio.html
+index d2515f2..e57547b 100644
+--- a/frontend/modules/portafolio/portafolio.html
++++ b/frontend/modules/portafolio/portafolio.html
+@@ -86,37 +86,44 @@
+             </div>
+         </header>
+ 
+-        <main class="sigc-content" id="sigcContent">
++        <main class="sigc-content sigc-portafolio" id="sigcContent">
+ 
+             <div class="sigc-page-heading">
+                 <h2>Portafolio de vallas</h2>
++                <span class="sigc-pf-sub">Arma el PDF con las vallas que quieras, en la versión que necesites.</span>
+             </div>
+ 
+             <div class="row g-3">
+ 
+                 <div class="col-xl-8">
+-                    <div class="card card-body">
++                    <div class="sigc-pf-card">
+ 
+-                        <h5 class="mb-3">1. ¿Qué vallas quieres incluir?</h5>
++                        <div class="sigc-pf-head">
++                            <span class="sigc-pf-num">1</span>
++                            <div>
++                                <h5>Elige las vallas</h5>
++                                <p>Si no marcas ninguna, se incluyen todas las que se ven.</p>
++                            </div>
++                        </div>
+ 
+-                        <div class="d-flex flex-wrap gap-3 mb-3">
+-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Disponible" id="estDisponible" checked><label class="form-check-label" for="estDisponible">Disponibles</label></div>
+-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Reservada" id="estReservada"><label class="form-check-label" for="estReservada">Reservadas</label></div>
+-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Alquilada" id="estAlquilada"><label class="form-check-label" for="estAlquilada">Alquiladas</label></div>
+-                            <div class="form-check"><input class="form-check-input" type="checkbox" value="Mantenimiento" id="estMantenimiento"><label class="form-check-label" for="estMantenimiento">En mantenimiento</label></div>
++                        <div class="sigc-pf-chips">
++                            <label class="sigc-pf-chip"><input type="checkbox" value="Disponible" id="estDisponible" checked><span>Disponibles</span></label>
++                            <label class="sigc-pf-chip"><input type="checkbox" value="Reservada" id="estReservada"><span>Reservadas</span></label>
++                            <label class="sigc-pf-chip"><input type="checkbox" value="Alquilada" id="estAlquilada"><span>Alquiladas</span></label>
++                            <label class="sigc-pf-chip"><input type="checkbox" value="Mantenimiento" id="estMantenimiento"><span>En mantenimiento</span></label>
+                         </div>
+ 
+                         <div class="row g-2 mb-3">
+-                            <div class="col-md-6"><input type="search" id="filtroBusqueda" class="form-control" placeholder="Buscar por código o lugar..."></div>
+-                            <div class="col-md-6"><select id="filtroProvincia" class="form-select"><option value="">Todas las provincias</option></select></div>
++                            <div class="col-md-7"><input type="search" id="filtroBusqueda" class="form-control" placeholder="Buscar por código o lugar..."></div>
++                            <div class="col-md-5"><select id="filtroProvincia" class="form-select"><option value="">Todas las provincias</option></select></div>
+                         </div>
+ 
+-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
++                        <div class="sigc-pf-barra">
+                             <div class="d-flex gap-2">
+-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnMarcarTodas">Marcar todas las que se ven</button>
+-                                <button type="button" class="btn btn-sm btn-outline-secondary" id="btnDesmarcar">Quitar todas</button>
++                                <button type="button" class="sigc-pf-link" id="btnMarcarTodas">Marcar todas las que se ven</button>
++                                <button type="button" class="sigc-pf-link sigc-pf-link--gris" id="btnDesmarcar">Quitar todas</button>
+                             </div>
+-                            <span class="text-muted small" id="textoSeleccion"></span>
++                            <span class="sigc-pf-contador" id="textoSeleccion"></span>
+                         </div>
+ 
+                         <div class="sigc-portafolio-lista" id="listaVallasPortafolio"></div>
+@@ -125,35 +132,40 @@
+                 </div>
+ 
+                 <div class="col-xl-4">
+-                    <div class="card card-body">
++                    <div class="sigc-pf-card">
+ 
+-                        <h5 class="mb-3">2. Opciones</h5>
++                        <div class="sigc-pf-head">
++                            <span class="sigc-pf-num">2</span>
++                            <div>
++                                <h5>Opciones del PDF</h5>
++                                <p>Todos los precios llevan + IVA.</p>
++                            </div>
++                        </div>
+ 
+-                        <div class="mb-3">
+-                            <label class="form-label d-block">Versión</label>
+-                            <div class="form-check"><input class="form-check-input" type="radio" name="version" id="verInterna" value="interna" checked><label class="form-check-label" for="verInterna">Venta interna <span class="text-muted">(precio del sistema)</span></label></div>
+-                            <div class="form-check"><input class="form-check-input" type="radio" name="version" id="verExterna" value="externa"><label class="form-check-label" for="verExterna">Agencia externa <span class="text-muted">(+25%)</span></label></div>
+-                            <div class="form-check"><input class="form-check-input" type="radio" name="version" id="verAfiliada" value="afiliada"><label class="form-check-label" for="verAfiliada">Agencia afiliada <span class="text-muted">(+30%)</span></label></div>
+-                            <div class="form-text">El porcentaje se suma solo a la renta mensual. Todos los precios llevan + IVA.</div>
++                        <div class="sigc-pf-label">Versión</div>
++                        <div class="sigc-pf-versiones">
++                            <label class="sigc-pf-version"><input type="radio" name="version" id="verInterna" value="interna" checked><span class="sigc-pf-version__txt"><b>Venta interna</b><small>Precio del sistema</small></span><em>0%</em></label>
++                            <label class="sigc-pf-version"><input type="radio" name="version" id="verExterna" value="externa"><span class="sigc-pf-version__txt"><b>Agencia externa</b><small>Suma a la renta mensual</small></span><em>+25%</em></label>
++                            <label class="sigc-pf-version"><input type="radio" name="version" id="verAfiliada" value="afiliada"><span class="sigc-pf-version__txt"><b>Agencia afiliada</b><small>Con convenio</small></span><em>+30%</em></label>
+                         </div>
+ 
+                         <div class="mb-3">
+-                            <label for="campoPara" class="form-label">Preparado para (opcional)</label>
++                            <label for="campoPara" class="sigc-pf-label">Preparado para <span>(opcional)</span></label>
+                             <input type="text" id="campoPara" class="form-control" maxlength="120" placeholder="Nombre de la agencia o cliente">
+                         </div>
+ 
+                         <div class="mb-3">
+-                            <label for="campoTitulo" class="form-label">Título de la portada</label>
++                            <label for="campoTitulo" class="sigc-pf-label">Título de la portada</label>
+                             <input type="text" id="campoTitulo" class="form-control" maxlength="120" value="Portafolio de vallas">
+                         </div>
+ 
+                         <div class="mb-3">
+-                            <label for="campoSubtitulo" class="form-label">Texto debajo del título</label>
++                            <label for="campoSubtitulo" class="sigc-pf-label">Texto debajo del título</label>
+                             <input type="text" id="campoSubtitulo" class="form-control" maxlength="120">
+                         </div>
+ 
+                         <div class="mb-3">
+-                            <label for="campoOrden" class="form-label">Orden</label>
++                            <label for="campoOrden" class="sigc-pf-label">Orden</label>
+                             <select id="campoOrden" class="form-select">
+                                 <option value="codigo">Por código</option>
+                                 <option value="provincia">Por provincia</option>
+@@ -161,7 +173,7 @@
+                             </select>
+                         </div>
+ 
+-                        <div class="mb-3">
++                        <div class="sigc-pf-switches">
+                             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="opPrecios" checked><label class="form-check-label" for="opPrecios">Mostrar precios</label></div>
+                             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="opDisponibilidad" checked><label class="form-check-label" for="opDisponibilidad">Mostrar disponibilidad</label></div>
+                             <div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="opCoordenadas" checked><label class="form-check-label" for="opCoordenadas">Mostrar coordenadas</label></div>
+@@ -169,10 +181,10 @@
+ 
+                         <div class="alert alert-danger py-2 small d-none" id="errorPortafolio"></div>
+ 
+-                        <button type="button" class="btn sigc-btn-primary w-100" id="btnGenerarPortafolio">
++                        <button type="button" class="btn sigc-btn-primary sigc-pf-generar" id="btnGenerarPortafolio">
+                             <i data-lucide="file-down"></i> Generar PDF
+                         </button>
+-                        <div class="form-text text-center mt-2" id="textoGenerando"></div>
++                        <div class="sigc-pf-nota" id="textoGenerando"></div>
+ 
+                     </div>
+                 </div>
