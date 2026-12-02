@@ -15,10 +15,10 @@ use Illuminate\Support\Facades\Storage;
 class PortafolioService
 {
     // Tamaño de la foto en la lámina (puntos) y calidad con la que se guarda en el PDF
-    private const FOTO_ANCHO = 610;
+    private const FOTO_ANCHO = 532;
     public const PORCENTAJES = ['interna' => 0, 'externa' => 25, 'afiliada' => 30];
 
-    private const FOTO_ALTO = 340;
+    private const FOTO_ALTO = 344;
     private const FOTO_ESCALA = 1.4;
 
     public function generar(array $opciones, Usuario $usuario): string
@@ -42,6 +42,10 @@ class PortafolioService
             'laminas' => $laminas,
             'usuario' => $usuario,
             'logo' => $this->dataUri(resource_path('img/logo-roman.jpg'), 'image/jpeg'),
+            'logoLamina' => $this->dataUri(resource_path('img/logo-slide.png'), 'image/png'),
+            'mapa' => $this->dataUri(resource_path('img/mapa.png'), 'image/png'),
+            'etiqueta' => $this->dataUri(resource_path('img/etiqueta.png'), 'image/png'),
+            'fondo' => $this->dataUri(resource_path('img/fondo-valla.jpg'), 'image/jpeg'),
         ])->setPaper([0, 0, 960, 540])->output();
     }
 
@@ -116,6 +120,7 @@ class PortafolioService
             'medidas' => $v->tamano ? $this->medidas((string) $v->tamano) : 'Consultar',
             'disponibilidad' => ($opciones['mostrar_disponibilidad'] ?? true) ? $this->disponibilidad($v) : null,
             'vehiculos' => $v->vehiculos_diarios ? $this->dinero((float) $v->vehiculos_diarios, false) : null,
+            'vehiculos_mes' => $v->vehiculos_diarios ? $this->dinero((float) $v->vehiculos_diarios * 30, false) : null,
             'renta' => $mostrarPrecios ? ($renta !== null ? '$' . $this->dinero($renta) . ' + IVA' : 'Consultar') : null,
             'instalacion' => $mostrarPrecios ? ($instalacion !== null ? '$' . $this->dinero($instalacion) . ' + IVA' : 'Consultar') : null,
             'foto' => $this->foto($v),

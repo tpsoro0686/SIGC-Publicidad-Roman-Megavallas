@@ -173,6 +173,12 @@
                     <option value="Inactiva">Inactiva</option>
                 </select>
 
+                <select id="selectTipoPrecio" class="form-select sigc-select" title="Tipo de precio que se muestra">
+                    <option value="interna">Precios: Venta interna</option>
+                    <option value="externa">Precios: Agencia externa (+25%)</option>
+                    <option value="afiliada">Precios: Agencia afiliada (+30%)</option>
+                </select>
+
                 <button type="button" class="btn sigc-btn-outline" id="btnLimpiarFiltros">
                     <i data-lucide="rotate-ccw"></i> <span class="d-none d-sm-inline">Limpiar</span>
                 </button>
@@ -193,6 +199,7 @@
                                     <th>Provincia</th>
                                     <th>Ubicación</th>
                                     <th>Tamaño</th>
+                                    <th class="text-end">Renta mensual</th>
                                     <th>Estado</th>
                                     <th></th>
                                 </tr>

@@ -200,3 +200,5 @@
     font-weight: 800;
     color: var(--sigc-red);
 }
+
+.sigc-flyer__precio-value small { font-size: .6em; font-weight: 600; opacity: .7; }

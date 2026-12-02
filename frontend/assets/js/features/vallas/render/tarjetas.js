@@ -6,6 +6,8 @@
 
 import { badgeEstado, badgeEspera } from "./badges.js";
 
+import { textoRenta } from "../../../core/precios.js";
+
 export function renderTarjetas(vallas) {
 
     const contenedor = document.getElementById("listaVallasMovil");
@@ -24,6 +26,7 @@ export function renderTarjetas(vallas) {
             <div class="sigc-valla-card__meta">
                 <span>${valla.provincia?.nombre ?? "-"}</span>
                 <span>${valla.tamano ?? "-"}</span>
+                <span><strong>${textoRenta(valla.precio_normal)}</strong></span>
             </div>
 
             <div class="d-flex gap-1 mt-2">

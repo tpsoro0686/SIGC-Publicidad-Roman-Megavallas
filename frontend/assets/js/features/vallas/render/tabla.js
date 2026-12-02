@@ -6,6 +6,8 @@
 
 import { badgeEstado, badgeEspera } from "./badges.js";
 
+import { textoRenta } from "../../../core/precios.js";
+
 export function renderTabla(vallas, vallaSeleccionadaId) {
 
     const tbody = document.getElementById("tablaVallasBody");
@@ -21,6 +23,8 @@ export function renderTabla(vallas, vallaSeleccionadaId) {
             <td>${valla.referencia}</td>
 
             <td>${valla.tamano ?? "-"}</td>
+
+            <td class="text-end">${textoRenta(valla.precio_normal)}</td>
 
             <td>${badgeEstado(valla.estado)} ${badgeEspera(valla)}</td>
 

@@ -7,6 +7,7 @@
 
 import { badgeEstado } from "./badges.js";
 import { esc } from "../../../core/helpers/html.js";
+import { TIPOS_PRECIO, getTipoPrecio, rentaSegunTipo } from "../../../core/precios.js";
 
 function formatearMoneda(monto) {
 
@@ -275,8 +276,8 @@ export function renderDetalle(valla) {
             <div class="sigc-flyer__precios">
 
                 <div class="sigc-flyer__precio-box">
-                    <div class="sigc-flyer__precio-label">Renta mensual</div>
-                    <div class="sigc-flyer__precio-value">${formatearMoneda(valla.precio_normal)}</div>
+                    <div class="sigc-flyer__precio-label">Renta mensual &middot; ${TIPOS_PRECIO[getTipoPrecio()].nombre}</div>
+                    <div class="sigc-flyer__precio-value">${formatearMoneda(rentaSegunTipo(valla.precio_normal))} <small>+ IVA</small></div>
                 </div>
 
                 <div class="sigc-flyer__precio-box">

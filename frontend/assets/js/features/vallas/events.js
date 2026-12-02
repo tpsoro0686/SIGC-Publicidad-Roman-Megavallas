@@ -20,6 +20,8 @@ import { showError, showSuccess } from "./render/messages.js";
 
 import { tieneRol, puedeEscribir } from "../../core/auth.js";
 
+import { getTipoPrecio, setTipoPrecio } from "../../core/precios.js";
+
 import { confirmarAccion } from "../../components/confirm/confirm.js";
 
 import { montarDatosCliente, leerDatosCliente, mensajeDeError } from "../../components/cliente-datos/cliente-datos.js";
@@ -1144,6 +1146,29 @@ function registrarClicksListado() {
 function registrarFiltros() {
 
     let temporizador = null;
+
+    // Tipo de precio: cambia los precios que se ven en la lista y en el detalle.
+    const selectPrecio = document.getElementById("selectTipoPrecio");
+
+    selectPrecio.value = getTipoPrecio();
+
+    selectPrecio.addEventListener("change", () => {
+
+        setTipoPrecio(selectPrecio.value);
+
+        renderizarListado();
+
+        if (vallasState.vallaSeleccionada) {
+
+            renderDetalle(vallasState.vallaSeleccionada);
+
+            cargarListaEsperaDetalle(vallasState.vallaSeleccionada.id);
+
+            lucide.createIcons();
+
+        }
+
+    });
 
     document.getElementById("filtroBusqueda").addEventListener("input", (evento) => {
 
